@@ -4,7 +4,7 @@
 
 - `app/(site)/`: the home page shows every section; each section also has its own page.
 - `components/`: `layout/` (around every page), `sections/` (page content), `ui/` (shared pieces).
-- `lib/content.ts`: services, projects, experience, tech stack and profile text. `README.md` also lists the projects.
+- `lib/content.ts`: services, projects, experience, tech stack and profile text.
 
 ## Rules
 
