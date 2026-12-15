@@ -1,6 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { ExternalLink } from "@/components/ui/external-link";
+import { LinkArrow } from "@/components/ui/link-arrow";
 import { Section, type SectionProps } from "@/components/ui/section";
 import { projects } from "@/lib/content";
 
@@ -26,10 +26,7 @@ export function Projects({ isPage }: SectionProps) {
                 <span className="text-xl font-semibold sm:text-2xl">{name}</span>
                 <span className="text-muted">{description}</span>
               </span>
-              <ArrowUpRight
-                aria-hidden
-                className="size-6 shrink-0 self-start text-orange transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+              <LinkArrow className="size-6 shrink-0 self-start" />
             </ExternalLink>
           </li>
         ))}

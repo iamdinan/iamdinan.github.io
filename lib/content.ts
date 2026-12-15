@@ -25,6 +25,14 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/dinan-dilmith",
 };
 
+// Formspree emails contact form messages to Dinan. The ID is public.
+export const contactFormUrl = "https://formspree.io/f/xlgqearo";
+
+export const stats = [
+  { value: "30+", label: "Projects" },
+  { value: "1+", label: "Years of experience" },
+];
+
 type Service = { title: string; description: string; icon: LucideIcon };
 
 export const services: Service[] = [

@@ -1,9 +1,17 @@
 # Project notes
 
-- Portfolio site: a static export (`out/`) hosted on GitHub Pages. No server code.
-- Every push to `main` goes live through GitHub Actions, which uses Node.js 24.
-- Site text, services, projects and the tech stack are in `lib/content.ts`.
-- After changing dependencies, run `npm ci --dry-run`. If `package-lock.json` is out of sync, the deploy fails.
+## Structure
+
+- `app/(site)/`: the home page shows every section; each section also has its own page.
+- `components/`: `layout/` (around every page), `sections/` (page content), `ui/` (shared pieces).
+- `lib/content.ts`: services, projects, experience, tech stack and profile text. `README.md` also lists the projects.
+
+## Rules
+
+- Static export on GitHub Pages, so no server code. Keep `trailingSlash` on, and `cacheComponents` and `partialPrefetching` off.
+- Every push to `main` goes live.
+- After changing dependencies, run `npm ci --dry-run`. An out-of-sync `package-lock.json` fails the deploy, and `npm install` on Windows can cause it.
+- The contact form posts to Formspree, which rejects it if reCAPTCHA is on without a custom key.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

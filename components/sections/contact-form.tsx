@@ -7,7 +7,7 @@ import {
   type SubmitEvent,
 } from "react";
 import { ExternalLink } from "@/components/ui/external-link";
-import { profile } from "@/lib/content";
+import { contactFormUrl, profile } from "@/lib/content";
 import {
   limits,
   validateContact,
@@ -19,21 +19,42 @@ import {
 const controlStyles =
   "w-full rounded-lg border border-transparent bg-field/20 px-4 py-3 text-white placeholder:text-field aria-invalid:border-error";
 
+type Status = "idle" | "sending" | "sent" | "failed";
+
 export function ContactForm() {
   const [errors, setErrors] = useState<ContactErrors>({});
-  const [isValidated, setIsValidated] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "sending") return;
+
     const form = event.currentTarget;
-    const nextErrors = validateContact(new FormData(form));
+    const data = new FormData(form);
+    const nextErrors = validateContact(data);
     const [firstInvalid] = Object.keys(nextErrors);
 
     setErrors(nextErrors);
-    // TODO: send the message once the mail service is set up.
-    setIsValidated(!firstInvalid);
-    if (firstInvalid)
+    if (firstInvalid) {
+      setStatus("idle");
       form.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      const response = await fetch(contactFormUrl, {
+        method: "POST",
+        body: data,
+        // Without this, Formspree redirects to its own thank-you page.
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error(`Formspree replied ${response.status}`);
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("failed");
+    }
   }
 
   // Once a field has an error, recheck it on every change.
@@ -41,7 +62,7 @@ export function ContactForm() {
     event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
     const field = event.target.name as ContactField;
-    setIsValidated(false);
+    setStatus((current) => (current === "sending" ? current : "idle"));
     if (errors[field])
       setErrors({ ...errors, [field]: validateField(field, event.target.value) });
   }
@@ -60,8 +81,9 @@ export function ContactForm() {
   }
 
   return (
-    // "post" keeps details out of the URL if submitted before the script loads.
+    // The action still sends the message if submitted before the script loads.
     <form
+      action={contactFormUrl}
       method="post"
       noValidate
       onSubmit={handleSubmit}
@@ -95,24 +117,34 @@ export function ContactForm() {
           placeholder="What would you like to build?"
         />
       </Field>
+      {/* Spam trap: people can't see it, and Formspree drops messages that fill it. */}
+      <input
+        type="text"
+        name="_gotcha"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
+        className="hidden"
+      />
       <button
         type="submit"
-        className="cursor-pointer rounded-lg bg-orange px-6 py-3.5 font-semibold text-ink transition-opacity hover:opacity-90 sm:col-span-2"
+        aria-disabled={status === "sending"}
+        className="cursor-pointer rounded-lg bg-orange px-6 py-3.5 font-semibold text-ink transition-opacity hover:opacity-90 aria-disabled:cursor-wait aria-disabled:opacity-60 sm:col-span-2"
       >
-        Submit
+        {status === "sending" ? "Sending..." : "Submit"}
       </button>
       <p role="status" className="text-muted sm:col-span-2">
-        {isValidated && (
+        {status === "sent" && "Thanks! Your message was sent."}
+        {status === "failed" && (
           <>
-            Your message wasn&apos;t sent: this form isn&apos;t connected yet.
-            Please{" "}
+            Your message couldn&apos;t be sent. Please try again, or{" "}
             <ExternalLink
               href={profile.linkedin}
               className="text-orange underline underline-offset-4"
             >
               message me on LinkedIn
-            </ExternalLink>{" "}
-            instead.
+            </ExternalLink>
+            .
           </>
         )}
       </p>

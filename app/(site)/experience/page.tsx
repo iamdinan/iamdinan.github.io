@@ -3,8 +3,7 @@ import { Experience } from "@/components/sections/experience";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description:
-    "Work experience of Dinan Dilmith, full-stack developer.",
+  description: "Work experience of Dinan Dilmith, full-stack developer.",
   alternates: { canonical: "/experience" },
 };
 

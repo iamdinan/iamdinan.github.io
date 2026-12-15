@@ -6,12 +6,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Heading } from "@/components/ui/heading";
-import { profile } from "@/lib/content";
-
-const stats = [
-  { value: "30+", label: "Projects" },
-  { value: "1+", label: "Years of experience" },
-];
+import { profile, stats } from "@/lib/content";
 
 type TileProps = {
   href: string;

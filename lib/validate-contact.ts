@@ -3,7 +3,8 @@ export const limits = { name: 80, email: 254, message: 2000 };
 export type ContactField = keyof typeof limits;
 export type ContactErrors = Partial<Record<ContactField, string>>;
 
-const fields: ContactField[] = ["name", "email", "message"];
+// In the order they appear in the form.
+const fields = Object.keys(limits) as ContactField[];
 const emailPattern = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
 
 /** Returns an error message, or undefined when the value is valid. */
@@ -29,7 +30,7 @@ export function validateField(field: ContactField, rawValue: string) {
   }
 }
 
-/** Returns the invalid fields only, in the order they appear in the form. */
+/** Returns errors for the invalid fields only, in form order. */
 export function validateContact(data: FormData) {
   const errors: ContactErrors = {};
   for (const field of fields) {
