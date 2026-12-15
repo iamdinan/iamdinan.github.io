@@ -10,7 +10,7 @@ export function Projects({ isPage }: SectionProps) {
       {/* Negative margin lines the content up with the heading, not the hover box. */}
       <ul className="-m-4 flex flex-col gap-2">
         {projects.map(({ name, description, url, image }) => (
-          <li key={name}>
+          <li key={name} className="reveal">
             <ExternalLink
               href={url}
               className="group flex items-start gap-4 rounded-2xl p-4 transition-colors hover:bg-white/5 sm:items-center sm:gap-5"

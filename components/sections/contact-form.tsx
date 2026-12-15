@@ -65,7 +65,7 @@ export function ContactForm() {
       method="post"
       noValidate
       onSubmit={handleSubmit}
-      className="grid w-full gap-x-5 gap-y-6 sm:grid-cols-2"
+      className="reveal grid w-full gap-x-5 gap-y-6 sm:grid-cols-2"
     >
       <Field field="name" label="Name" error={errors.name}>
         <input

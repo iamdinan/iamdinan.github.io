@@ -6,7 +6,7 @@ export function Services({ isPage }: SectionProps) {
     <Section isPage={isPage} first="What I" second="Offer">
       <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
         {services.map(({ title, description, icon: Icon }) => (
-          <li key={title}>
+          <li key={title} className="reveal">
             <Icon aria-hidden className="size-8 text-orange" />
             <ItemHeading
               isPage={isPage}

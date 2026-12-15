@@ -24,7 +24,7 @@ export function ProfileCard() {
     <aside
       aria-label="Profile"
       // On small screens the card would push inner pages down, so only show it on home.
-      className={`${isHome ? "flex" : "hidden lg:flex"} relative mx-auto w-full max-w-[343px] flex-col items-center overflow-hidden rounded-2xl bg-white px-6 pt-8 pb-7 text-center text-ink lg:sticky lg:top-6 lg:self-start`}
+      className={`${isHome ? "flex" : "hidden lg:flex"} relative mx-auto max-lg:reveal w-full max-w-[343px] flex-col items-center overflow-hidden rounded-2xl bg-white px-6 pt-8 pb-7 text-center text-ink lg:sticky lg:top-6 lg:self-start`}
     >
       <Image
         src="/profile.webp"

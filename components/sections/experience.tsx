@@ -6,7 +6,7 @@ export function Experience({ isPage }: SectionProps) {
     <Section isPage={isPage} first="Work" second="Experience">
       <ul className="flex flex-col gap-10">
         {experience.map(({ role, company, description, period }) => (
-          <li key={company}>
+          <li key={company} className="reveal">
             <ItemHeading isPage={isPage} className="text-2xl font-semibold">
               {company}
             </ItemHeading>

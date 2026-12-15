@@ -7,7 +7,7 @@ export function TechStack({ isPage }: SectionProps) {
     <Section isPage={isPage} first="Tech" second="Stack">
       <ul className="grid gap-x-6 gap-y-8 min-[480px]:grid-cols-2">
         {stack.map(({ name, use, icon }) => (
-          <li key={name} className="flex items-center gap-4">
+          <li key={name} className="reveal flex items-center gap-4">
             <span
               className="grid size-15 shrink-0 place-items-center rounded-lg bg-white"
               style={{ color: `#${icon.hex}` }}

@@ -25,7 +25,8 @@ function Tile({ href, className, icon: Icon, pattern, label }: TileProps) {
   return (
     <Link
       href={href}
-      className={`group relative flex min-h-[210px] flex-col justify-between gap-8 overflow-hidden rounded-lg p-5 text-ink ${className}`}
+      // Desktop shows the tiles on load, so they only fade out.
+      className={`reveal lg:[animation-name:none,reveal-out] group relative flex min-h-[210px] flex-col justify-between gap-8 overflow-hidden rounded-lg p-5 text-ink ${className}`}
     >
       <svg
         aria-hidden
@@ -54,10 +55,10 @@ export function Hero() {
     <section className="flex flex-col gap-12">
       <div className="flex flex-col gap-6">
         <Heading as="h1" first="Full-stack" second="Developer" />
-        <p className="max-w-[480px] text-lg text-muted">{profile.intro}</p>
+        <p className="reveal max-w-[480px] text-lg text-muted">{profile.intro}</p>
       </div>
 
-      <dl className="flex flex-wrap gap-x-10 gap-y-6 sm:gap-x-12">
+      <dl className="reveal flex flex-wrap gap-x-10 gap-y-6 sm:gap-x-12">
         {stats.map(({ value, label }) => (
           <div key={label} className="flex flex-col-reverse gap-1">
             <dt className="text-sm text-muted uppercase">{label}</dt>
