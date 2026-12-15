@@ -1,3 +1,10 @@
+# Project notes
+
+- Portfolio site: a static export (`out/`) hosted on GitHub Pages. No server code.
+- Every push to `main` goes live through GitHub Actions, which uses Node.js 24.
+- Site text, services, projects and the tech stack are in `lib/content.ts`.
+- After changing dependencies, run `npm ci --dry-run`. If `package-lock.json` is out of sync, the deploy fails.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
