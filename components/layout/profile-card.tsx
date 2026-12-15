@@ -1,0 +1,91 @@
+"use client";
+
+import { CodeXml } from "lucide-react";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { siGithub } from "simple-icons";
+import { BrandIcon } from "@/components/ui/brand-icon";
+import { ExternalLink } from "@/components/ui/external-link";
+import { profile } from "@/lib/content";
+
+// simple-icons no longer ships the LinkedIn logo.
+const linkedinPath =
+  "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.55h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.8-2.84-1.8 0-2.1 1.35-2.1 2.75V21h-4.5V9.75Z";
+
+const socials = [
+  { name: "GitHub", url: profile.github, path: siGithub.path },
+  { name: "LinkedIn", url: profile.linkedin, path: linkedinPath },
+];
+
+export function ProfileCard() {
+  const isHome = usePathname() === "/";
+
+  return (
+    <aside
+      aria-label="Profile"
+      // On small screens the card would push inner pages down, so only show it on home.
+      className={`${isHome ? "flex" : "hidden lg:flex"} relative mx-auto w-full max-w-[343px] flex-col items-center overflow-hidden rounded-2xl bg-white px-6 pt-8 pb-7 text-center text-ink lg:sticky lg:top-6 lg:self-start`}
+    >
+      <Image
+        src="/profile.webp"
+        alt="Dinan looking down a street lit with string lights at night"
+        width={720}
+        height={849}
+        preload
+        className="w-[240px] max-w-full rounded-2xl lg:w-[min(240px,30svh)]"
+      />
+
+      <svg
+        aria-hidden
+        viewBox="0 0 200 90"
+        fill="none"
+        className="absolute -top-2 left-0 w-[200px] text-orange"
+      >
+        <path
+          d="M2 0c8 48 46 80 92 80s88-32 96-80"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeDasharray="9 8"
+        />
+      </svg>
+
+      <p className="mt-6 text-[2rem] leading-tight font-bold tracking-[-0.04em]">
+        {profile.name}
+      </p>
+
+      <div aria-hidden className="relative mt-3 h-20 w-full">
+        <svg
+          viewBox="0 0 150 80"
+          fill="none"
+          className="absolute top-0 -left-6 h-20 w-[150px] text-orange"
+        >
+          <path
+            d="M0 72c62 6 112-14 140-50"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeDasharray="9 8"
+          />
+        </svg>
+        <span className="absolute top-0 left-[108px] grid size-9 place-items-center rounded-full bg-orange">
+          <CodeXml className="size-5" />
+        </span>
+      </div>
+
+      <p className="text-balance text-[#5c5d60]">{profile.tagline}</p>
+
+      <ul className="mt-5 flex gap-2">
+        {socials.map(({ name, url, path }) => (
+          <li key={name}>
+            <ExternalLink
+              href={url}
+              className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors hover:bg-ink/5"
+            >
+              <BrandIcon path={path} className="size-5 text-orange" />
+              {name}
+            </ExternalLink>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
