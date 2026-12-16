@@ -2,7 +2,7 @@ import {
   AppWindow,
   PanelsTopLeft,
   RefreshCw,
-  ShieldCheck,
+  Rocket,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -21,6 +21,7 @@ export const profile = {
     "A full-stack developer from Sri Lanka, building websites and web apps that hold up.",
   intro:
     "I build fast, reliable websites and web apps for businesses, from the first conversation through to launch and beyond.",
+  email: "dinandilmith58@gmail.com",
   github: "https://github.com/iamdinan",
   linkedin: "https://www.linkedin.com/in/dinan-dilmith",
 };
@@ -48,16 +49,15 @@ export const services: Service[] = [
     icon: AppWindow,
   },
   {
-    title: "Website Redesigns & Migrations",
+    title: "Redesigns & Migrations",
     description:
       "A modern look and stack for an existing site, with your content carried over.",
     icon: RefreshCw,
   },
   {
-    title: "Quality Assurance & Test Automation",
-    description:
-      "Automated checks on the journeys that matter, so updates don't break what already works.",
-    icon: ShieldCheck,
+    title: "Deployment & Automation",
+    description: "Hosting, safe updates and automations that save you time.",
+    icon: Rocket,
   },
 ];
 

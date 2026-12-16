@@ -1,6 +1,6 @@
 "use client";
 
-import { CodeXml } from "lucide-react";
+import { CodeXml, Mail } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { siGithub } from "simple-icons";
@@ -16,6 +16,9 @@ const socials = [
   { name: "GitHub", url: profile.github, path: siGithub.path },
   { name: "LinkedIn", url: profile.linkedin, path: linkedinPath },
 ];
+
+const iconLinkStyles =
+  "grid size-11 place-items-center rounded-lg text-orange transition-colors hover:bg-ink/5";
 
 export function ProfileCard() {
   const isHome = usePathname() === "/";
@@ -75,16 +78,19 @@ export function ProfileCard() {
 
       <ul className="mt-5 flex gap-2">
         {socials.map(({ name, url, path }) => (
-          <li key={name}>
-            <ExternalLink
-              href={url}
-              className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors hover:bg-ink/5"
-            >
-              <BrandIcon path={path} className="size-5 text-orange" />
-              {name}
+          <li key={name} title={name}>
+            <ExternalLink href={url} className={iconLinkStyles}>
+              <BrandIcon path={path} className="size-6" />
+              <span className="sr-only">{name}</span>
             </ExternalLink>
           </li>
         ))}
+        <li title={profile.email}>
+          <a href={`mailto:${profile.email}`} className={iconLinkStyles}>
+            <Mail aria-hidden className="size-6" />
+            <span className="sr-only">Email {profile.email}</span>
+          </a>
+        </li>
       </ul>
     </aside>
   );

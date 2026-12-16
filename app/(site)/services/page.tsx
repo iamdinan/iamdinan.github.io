@@ -4,7 +4,7 @@ import { Services } from "@/components/sections/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Websites, web apps, redesigns and test automation by Dinan Dilmith, a freelance full-stack developer.",
+    "Websites, web apps, redesigns, deployment and automation by Dinan Dilmith, a freelance full-stack developer.",
   alternates: { canonical: "/services" },
 };
 
