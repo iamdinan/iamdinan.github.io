@@ -8,9 +8,11 @@ import {
 import {
   siExpress,
   siGit,
+  siGithubactions,
   siNeon,
   siNextdotjs,
   siNodedotjs,
+  siTailwindcss,
   siVercel,
   type SimpleIcon,
 } from "simple-icons";
@@ -116,9 +118,11 @@ type Tool = { name: string; use: string; icon: SimpleIcon };
 
 export const stack: Tool[] = [
   { name: "Next.js", use: "React framework", icon: siNextdotjs },
+  { name: "Tailwind CSS", use: "Styling", icon: siTailwindcss },
   { name: "Node.js", use: "Server runtime", icon: siNodedotjs },
   { name: "Express", use: "Node.js APIs", icon: siExpress },
   { name: "Neon", use: "Serverless Postgres", icon: siNeon },
   { name: "Git", use: "Version control", icon: siGit },
+  { name: "GitHub Actions", use: "Automation", icon: siGithubactions },
   { name: "Vercel", use: "Hosting", icon: siVercel },
 ];
