@@ -5,6 +5,8 @@
 - `app/(site)/`: the home page shows every section; each section also has its own page.
 - `components/`: `layout/` (around every page), `sections/` (page content), `ui/` (shared pieces).
 - `lib/content.ts`: services, projects, experience, tech stack and profile text.
+- `lib/validate-contact.ts`: contact form limits and error messages.
+- `public/projects/`: project thumbnails, 480x360 WebP. Show the app itself, not a login screen.
 
 ## Rules
 
