@@ -25,7 +25,7 @@ export const profile = {
     "A full-stack developer from Sri Lanka, building websites and web apps that hold up.",
   intro:
     "I build fast, reliable websites and web apps for businesses, from the first conversation through to launch and beyond.",
-  email: "dinandilmith58@gmail.com",
+  email: "dinan.mirror@gmail.com",
   github: "https://github.com/iamdinan",
   linkedin: "https://www.linkedin.com/in/dinan-dilmith",
 };
