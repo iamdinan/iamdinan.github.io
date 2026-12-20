@@ -17,6 +17,8 @@ import {
   type SimpleIcon,
 } from "simple-icons";
 
+export const siteUrl = "https://iamdinan.github.io";
+
 export const profile = {
   name: "Dinan Dilmith",
   tagline:

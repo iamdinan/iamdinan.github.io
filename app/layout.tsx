@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
+import { siteUrl } from "@/lib/content";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -13,7 +14,7 @@ const description =
   "Freelance full-stack developer building websites, web apps and APIs. See live projects and services.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://iamdinan.github.io"),
+  metadataBase: new URL(siteUrl),
   title: { default: "Dinan Dilmith", template: "%s | Dinan" },
   description,
   openGraph: { title: socialTitle, description, type: "website" },
