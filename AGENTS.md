@@ -7,6 +7,7 @@
 - `lib/content.ts`: services, projects, experience, tech stack and profile text.
 - `lib/validate-contact.ts`: contact form limits and error messages.
 - `public/projects/`: project thumbnails, 480x360 WebP. Show the app itself, not a login screen.
+- `app/sitemap.ts`, `app/robots.ts`, and the Person data in `app/(site)/page.tsx` are for search engines.
 
 ## Rules
 
@@ -14,6 +15,9 @@
 - Every push to `main` goes live.
 - After changing dependencies, run `npm ci --dry-run`. An out-of-sync `package-lock.json` fails the deploy, and `npm install` on Windows can cause it.
 - The contact form posts to Formspree, which rejects it if reCAPTCHA is on without a custom key.
+- When adding or removing a page, update both the menu in `components/layout/site-nav.tsx` and `app/sitemap.ts`.
+- `sitemap.ts` and `robots.ts` need `dynamic = "force-static"`, or the static export fails.
+- Keep `public/googleac7f5bde5f418c79.html`: it verifies the site in Google Search Console.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
