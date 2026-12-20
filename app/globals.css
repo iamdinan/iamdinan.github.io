@@ -9,6 +9,9 @@
   --color-orange: #f46c38;
   --color-lime: #c5ff41;
   --color-error: #ff9b9b;
+
+  /* Width of the page's content column. */
+  --container-content: 1108px;
 }
 
 @theme inline {

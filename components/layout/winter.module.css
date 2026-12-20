@@ -1,0 +1,64 @@
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 5; /* Above the page, below the menu. */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: -10px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: white;
+  opacity: var(--opacity);
+  animation: fall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--drift), 105svh);
+  }
+}
+
+/* Sits in the right-hand margin beside the content column. */
+.wreath {
+  position: fixed;
+  top: 0;
+  right: calc((100vw - var(--container-content)) / 4);
+  z-index: 5;
+  width: 100px;
+  translate: 50% 0;
+  pointer-events: none;
+  transform-origin: top center;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+
+/* Only when the margin is wide enough to hold the wreath
+   (content column plus about 150px each side). */
+@media (width < 1400px) {
+  .wreath {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+  .wreath {
+    animation: none;
+  }
+}
