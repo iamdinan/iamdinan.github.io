@@ -74,17 +74,17 @@ type Project = {
 
 export const projects: Project[] = [
   {
+    name: "PawFinder",
+    description: "Community app for posting and finding missing cats and dogs.",
+    url: "https://paw-finder-iota.vercel.app",
+    image: "/projects/pawfinder.webp",
+  },
+  {
     name: "ApplyFlow",
     description:
       "Job application tracker with a kanban board, reminders and response-rate insights.",
     url: "https://apply-flow-murex.vercel.app",
     image: "/projects/applyflow.webp",
-  },
-  {
-    name: "PawFinder",
-    description: "Community app for posting and finding missing cats and dogs.",
-    url: "https://paw-finder-iota.vercel.app",
-    image: "/projects/pawfinder.webp",
   },
   {
     name: "Lumina",
