@@ -22,9 +22,9 @@ export const siteUrl = "https://iamdinan.github.io";
 export const profile = {
   name: "Dinan Dilmith",
   tagline:
-    "A full-stack developer from Sri Lanka, building websites and web apps that hold up.",
+    "A full-stack developer from Sri Lanka, building reliable websites and web apps.",
   intro:
-    "I design and develop fast, dependable websites and web applications for businesses, providing support from the initial consultation through launch and beyond. Whether you require a search-friendly website, a custom dashboard tailored to your workflow or a modern redesign of an existing site, I handle development, hosting and updates, so you can focus on your business.",
+    "I design and develop fast, dependable websites and web applications for businesses. Whether you need a search-friendly website, a custom dashboard built around your workflow or a modern redesign of an existing site, I work with you from the first consultation through to launch. I also handle hosting and updates afterwards, so you can focus on your business.",
   email: "dinan.mirror@gmail.com",
   github: "https://github.com/iamdinan",
   linkedin: "https://www.linkedin.com/in/dinan-dilmith",
@@ -49,7 +49,7 @@ export const services: Service[] = [
     icon: PanelsTopLeft,
   },
   {
-    title: "Custom & Interactive Products",
+    title: "Web Apps & Dashboards",
     description:
       "Web apps, dashboards and APIs tailored to your workflow, so your team can manage everyday tasks with less effort.",
     icon: AppWindow,
