@@ -13,7 +13,7 @@ export function Projects({ isPage }: SectionProps) {
           <li key={name} className="reveal">
             <ExternalLink
               href={url}
-              className="group flex items-start gap-4 rounded-2xl p-4 transition-colors hover:bg-white/5 sm:items-center sm:gap-5"
+              className="group relative flex items-start gap-4 rounded-2xl p-4 transition-colors hover:bg-white/5 sm:items-center sm:gap-5"
             >
               <Image
                 src={image}
@@ -25,13 +25,16 @@ export function Projects({ isPage }: SectionProps) {
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <ItemHeading
                   isPage={isPage}
-                  className="text-xl font-semibold sm:text-2xl"
+                  className="text-xl font-semibold max-sm:pr-8 sm:text-2xl"
                 >
                   {name}
                 </ItemHeading>
-                <p className="text-muted">{description}</p>
+                <p className="text-muted max-sm:text-[0.9375rem]">
+                  {description}
+                </p>
               </div>
-              <LinkArrow className="size-6 shrink-0 self-start" />
+              {/* On phones, sits beside the name so the description gets the full width. */}
+              <LinkArrow className="size-6 shrink-0 self-start max-sm:absolute max-sm:top-4 max-sm:right-4" />
             </ExternalLink>
           </li>
         ))}

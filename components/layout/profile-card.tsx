@@ -27,7 +27,8 @@ export function ProfileCard() {
     <aside
       aria-label="Profile"
       // On small screens the card would push inner pages down, so only show it on home.
-      className={`${isHome ? "flex" : "hidden lg:flex"} relative mx-auto max-lg:reveal w-full max-w-[343px] flex-col items-center overflow-hidden rounded-2xl bg-white px-6 pt-8 pb-7 text-center text-ink lg:sticky lg:top-6 lg:self-start`}
+      // Tablets are too wide for the tall card, so the photo moves beside the text.
+      className={`${isHome ? "flex sm:grid" : "hidden"} relative mx-auto max-lg:reveal w-full flex-col items-center overflow-hidden rounded-2xl bg-white px-6 pt-6 pb-4 text-center text-ink sm:grid-cols-[auto_1fr] sm:justify-items-start sm:gap-x-8 sm:pb-6 sm:max-lg:text-left lg:sticky lg:top-6 lg:flex lg:max-w-[343px] lg:self-start lg:pt-8 lg:pb-7`}
     >
       <Image
         src="/profile.webp"
@@ -36,14 +37,14 @@ export function ProfileCard() {
         height={849}
         // Phones never show the photo on inner pages, so don't fetch it early there.
         preload={isHome}
-        className="w-[240px] max-w-full rounded-2xl lg:w-[min(240px,30svh)]"
+        className="w-40 rounded-2xl sm:row-span-4 sm:w-[200px] lg:w-[min(240px,30svh)]"
       />
 
       <svg
         aria-hidden
         viewBox="0 0 200 90"
         fill="none"
-        className="absolute -top-2 left-0 w-[200px] text-orange"
+        className="absolute -top-2 left-0 w-40 text-orange sm:w-[200px]"
       >
         <path
           d="M2 0c8 48 46 80 92 80s88-32 96-80"
@@ -53,7 +54,7 @@ export function ProfileCard() {
         />
       </svg>
 
-      <p className="mt-6 text-[2rem] leading-tight font-bold tracking-[-0.04em]">
+      <p className="mt-4 text-[2rem] leading-tight font-bold tracking-[-0.04em] sm:mt-0 lg:mt-6">
         {profile.name}
       </p>
 
@@ -77,7 +78,7 @@ export function ProfileCard() {
 
       <p className="text-balance text-[#5c5d60]">{profile.tagline}</p>
 
-      <ul className="mt-5 flex gap-2">
+      <ul className="mt-3 flex gap-2 sm:max-lg:-ml-2.5 lg:mt-5">
         {socials.map(({ name, url, path }) => (
           <li key={name} title={name}>
             <ExternalLink href={url} className={iconLinkStyles}>

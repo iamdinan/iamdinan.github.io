@@ -4,7 +4,7 @@ import { services } from "@/lib/content";
 export function Services({ isPage }: SectionProps) {
   return (
     <Section isPage={isPage} first="What I" second="Offer">
-      <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+      <ul className="grid gap-8 sm:grid-cols-2 sm:gap-y-10">
         {services.map(({ title, description, icon: Icon }) => (
           <li key={title} className="reveal">
             <Icon aria-hidden className="size-8 text-orange" />

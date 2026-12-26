@@ -18,6 +18,13 @@
   animation: fall var(--duration) linear var(--delay) infinite;
 }
 
+/* Phones are a fraction of a laptop's width, so the full amount hides the text. */
+@media (width < 40rem) {
+  .flake:not(:nth-child(3n)) {
+    display: none;
+  }
+}
+
 @keyframes fall {
   to {
     transform: translate(var(--drift), 105svh);

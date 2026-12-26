@@ -11,7 +11,7 @@ export function Experience({ isPage }: SectionProps) {
               {company}
             </ItemHeading>
             <p className="mt-1 text-orange">{role}</p>
-            <p className="mt-3 max-w-[520px] text-muted">{description}</p>
+            <p className="mt-3 text-muted lg:max-w-[520px]">{description}</p>
             <p className="mt-4 text-sm text-muted">{period}</p>
           </li>
         ))}

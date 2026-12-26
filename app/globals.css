@@ -19,8 +19,15 @@
 
 html {
   color-scheme: dark;
-  /* Keeps focused items clear of the edges, where `reveal` fades them. */
-  scroll-padding-block: 10rem;
+  /* How far from the screen's edges `reveal` fades items. */
+  --reveal-distance: 10rem;
+  /* Keeps focused items clear of those edges. */
+  scroll-padding-block: var(--reveal-distance);
+
+  /* Small screens can't spare as much, least of all phones on their side. */
+  @media (width < 64rem) {
+    --reveal-distance: min(6rem, 20svh);
+  }
 }
 
 /*
@@ -39,8 +46,8 @@ html {
         reveal-out 1s ease-in forwards;
       animation-timeline: view(0px); /* Ignore the scroll padding above. */
       animation-range:
-        entry 0% entry 10rem,
-        exit calc(100% - 10rem) exit 100%;
+        entry 0% entry var(--reveal-distance),
+        exit calc(100% - var(--reveal-distance)) exit 100%;
     }
   }
 }

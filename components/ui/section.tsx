@@ -22,7 +22,7 @@ export function Section({
   children,
 }: SectionLayoutProps) {
   return (
-    <section id={id} className="flex flex-col gap-10">
+    <section id={id} className="flex flex-col gap-8 sm:gap-10">
       <Heading as={isPage ? "h1" : "h2"} first={first} second={second} />
       {children}
     </section>

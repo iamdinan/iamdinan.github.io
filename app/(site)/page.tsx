@@ -23,7 +23,7 @@ const personJsonLd = {
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col gap-28 lg:gap-32">
+    <div className="flex flex-col gap-20 sm:gap-28 lg:gap-32">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
