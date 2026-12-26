@@ -34,7 +34,8 @@ export function ProfileCard() {
         alt="Dinan looking down a street lit with string lights at night"
         width={720}
         height={849}
-        preload
+        // Phones never show the photo on inner pages, so don't fetch it early there.
+        preload={isHome}
         className="w-[240px] max-w-full rounded-2xl lg:w-[min(240px,30svh)]"
       />
 

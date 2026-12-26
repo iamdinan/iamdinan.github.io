@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <defs>
+    <linearGradient id="brand" x2="1" y2="1"><stop stop-color="#b9500f"/><stop offset="1" stop-color="#6b2207"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dy="8" stdDeviation="10" flood-opacity=".35"/></filter>
+    <path id="missing" fill="none" stroke="#cf1f2e" stroke-width="6.8" stroke-linecap="square" stroke-linejoin="round" d="M3.5 27V4l9 14 9-14v23M32.5 4v23M57 4H44v11.5h13V27H44M81 4H68v11.5h13V27H68M92.5 4v23M103.5 27V4l14 23V4M142 4h-13v23h13V16h-4"/>
+    <path id="strips" stroke="#b3afba" stroke-width="2.5" stroke-dasharray="6 5" d="M0 215h170M34 215v55M68 215v55M102 215v55M136 215v55"/>
+  </defs>
+  <!-- Background -->
+  <path fill="url(#brand)" d="M0 0h480v360H0z"/>
+  <g fill="#fff" opacity=".06"><circle cx="40" cy="330" r="130"/><circle cx="450" cy="40" r="150"/></g>
+  <!-- App window -->
+  <rect x="78" y="54" width="324" height="340" rx="22" fill="#19181d" stroke="#fff" stroke-opacity=".14" stroke-width="2" filter="url(#shadow)"/>
+  <g fill="#55525e"><circle cx="102" cy="78" r="5.5"/><circle cx="120" cy="78" r="5.5"/><circle cx="138" cy="78" r="5.5"/></g>
+  <!-- Content -->
+  <g transform="translate(214 100) rotate(7)">
+    <path fill="#fff" filter="url(#shadow)" d="M6 0h158a6 6 0 0 1 6 6v264H0V6a6 6 0 0 1 6-6Z"/>
+    <use href="#missing" x="12.3" y="13"/>
+    <rect x="12" y="54" width="146" height="106" rx="5" fill="#a9dccf"/>
+    <g transform="translate(85 109) scale(1.1)"><path fill="#d99a57" d="M0-42c24 0 35 16 35 40S20 38 0 38-35 22-35-2-24-42 0-42Z"/>
+      <path fill="#fbeedd" d="M-7-41h14L10-8q14 6 14 22C24 30 13 38 0 38s-24-8-24-24Q-24-2-10-8Z"/>
+      <path fill="#8a5429" d="M-24-38c-16-2-25 10-25 28 0 16 4 28 11 28 9 0 11-14 13-28ZM24-38c16-2 25 10 25 28 0 16-4 28-11 28-9 0-11-14-13-28Z"/>
+      <circle cx="-16" cy="-9" r="5.5" fill="#1c130c"/><circle cx="16" cy="-9" r="5.5" fill="#1c130c"/><ellipse cy="7" rx="9.5" ry="7" fill="#1c130c"/>
+      <path fill="#ea7d78" d="M-7 23H7v5a7 7 0 0 1-14 0Z"/><path fill="none" stroke="#1c130c" stroke-width="3" stroke-linecap="round" d="M0 13v7m-12 0q8 6 12 0 4 6 12 0"/></g>
+    <rect x="12" y="171" width="70" height="13" rx="6.5" fill="#17151a"/><rect x="12" y="193" width="128" height="9" rx="4.5" fill="#c9c6cf"/>
+    <use href="#strips"/>
+  </g>
+  <g transform="translate(100 116) rotate(-4)">
+    <path fill="#fff" filter="url(#shadow)" d="M6 0h158a6 6 0 0 1 6 6v264H68v-54H34v54H0V6a6 6 0 0 1 6-6Z"/>
+    <use href="#missing" x="12.3" y="13"/>
+    <rect x="12" y="54" width="146" height="106" rx="5" fill="#ffcf9f"/>
+    <g transform="translate(85 109) scale(1.1)"><path fill="#5b4333" d="M-37-42c1-5 6-6 9-3l15 14a50 50 0 0 1 26 0l15-14c3-3 8-2 9 3l3 38c0 24-17 40-40 40S-40 20-40-4Z"/>
+      <path fill="#e8a58c" d="m-30-32 10 10-12 9ZM30-32 20-22l12 9Z"/>
+      <path stroke="#3c2a1f" stroke-width="5" stroke-linecap="round" d="M0-30v12M-11-28l2 9M11-28l-2 9"/>
+      <ellipse cy="17" rx="19" ry="14" fill="#f7e6d6"/>
+      <circle cx="-17" cy="-2" r="7.5" fill="#ffb52e"/><circle cx="17" cy="-2" r="7.5" fill="#ffb52e"/><ellipse cx="-17" cy="-2" rx="2.8" ry="6" fill="#1c130c"/><ellipse cx="17" cy="-2" rx="2.8" ry="6" fill="#1c130c"/>
+      <path fill="#e0776a" d="M-6 9H6L0 16Z"/><path fill="none" stroke="#5b4333" stroke-width="2.5" stroke-linecap="round" d="M0 16v3m-7 3q5 3 7-3 2 6 7 3"/></g>
+    <rect x="12" y="171" width="84" height="13" rx="6.5" fill="#17151a"/><rect x="12" y="193" width="128" height="9" rx="4.5" fill="#c9c6cf"/>
+    <use href="#strips"/>
+  </g>
+  <!-- Badge -->
+  <g filter="url(#shadow)"><circle cx="378" cy="76" r="36" fill="#fff"/><circle cx="378" cy="76" r="30" fill="url(#brand)"/></g>
+  <g transform="translate(378 76)"><g fill="#fff"><ellipse cx="-14" cy="-2" rx="3.9" ry="5.2" transform="rotate(-20 -14 -2)"/><ellipse cx="-5.5" cy="-10.5" rx="4.1" ry="5.6"/><ellipse cx="5.5" cy="-10.5" rx="4.1" ry="5.6"/><ellipse cx="14" cy="-2" rx="3.9" ry="5.2" transform="rotate(20 14 -2)"/><path d="M0-2c6 0 12 7 12 12 0 4-3 6-6 6-2.5 0-4-1-6-1s-3.5 1-6 1c-3 0-6-2-6-6C-12 5-6-2 0-2Z"/></g></g>
+</svg>

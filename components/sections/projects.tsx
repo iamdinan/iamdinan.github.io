@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ExternalLink } from "@/components/ui/external-link";
 import { LinkArrow } from "@/components/ui/link-arrow";
-import { Section, type SectionProps } from "@/components/ui/section";
+import { ItemHeading, Section, type SectionProps } from "@/components/ui/section";
 import { projects } from "@/lib/content";
 
 export function Projects({ isPage }: SectionProps) {
@@ -22,10 +22,15 @@ export function Projects({ isPage }: SectionProps) {
                 height={360}
                 className="aspect-square w-24 shrink-0 rounded-lg object-cover sm:aspect-[4/3] sm:w-40"
               />
-              <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="text-xl font-semibold sm:text-2xl">{name}</span>
-                <span className="text-muted">{description}</span>
-              </span>
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <ItemHeading
+                  isPage={isPage}
+                  className="text-xl font-semibold sm:text-2xl"
+                >
+                  {name}
+                </ItemHeading>
+                <p className="text-muted">{description}</p>
+              </div>
               <LinkArrow className="size-6 shrink-0 self-start" />
             </ExternalLink>
           </li>

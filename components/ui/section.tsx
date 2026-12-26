@@ -7,19 +7,22 @@ export type SectionProps = {
 };
 
 type SectionLayoutProps = SectionProps & {
+  /** Lets links jump to the section. */
+  id?: string;
   first: string;
   second: string;
   children: ReactNode;
 };
 
 export function Section({
+  id,
   isPage,
   first,
   second,
   children,
 }: SectionLayoutProps) {
   return (
-    <section className="flex flex-col gap-10">
+    <section id={id} className="flex flex-col gap-10">
       <Heading as={isPage ? "h1" : "h2"} first={first} second={second} />
       {children}
     </section>

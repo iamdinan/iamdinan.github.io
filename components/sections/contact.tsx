@@ -3,7 +3,7 @@ import { ContactForm } from "./contact-form";
 
 export function Contact({ isPage }: SectionProps) {
   return (
-    <Section isPage={isPage} first="Let's work" second="Together">
+    <Section id="contact" isPage={isPage} first="Let's work" second="Together">
       <ContactForm />
     </Section>
   );

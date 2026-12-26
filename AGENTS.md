@@ -6,7 +6,8 @@
 - `components/`: `layout/` (around every page), `sections/` (page content), `ui/` (shared pieces).
 - `lib/content.ts`: services, projects, experience, tech stack and profile text.
 - `lib/validate-contact.ts`: contact form limits and error messages.
-- `public/projects/`: project thumbnails, 480x360 WebP. Show the app itself, not a login screen.
+- `lib/seasonal.ts`: turns the snow and wreath on or off.
+- `public/projects/`: a drawn 480x360 SVG thumbnail for each project.
 - `app/sitemap.ts`, `app/robots.ts`, and the Person data in `app/(site)/page.tsx` are for search engines.
 
 ## Rules
@@ -15,6 +16,7 @@
 - Every push to `main` goes live.
 - After changing dependencies, run `npm ci --dry-run`. An out-of-sync `package-lock.json` fails the deploy, and `npm install` on Windows can cause it.
 - The contact form posts to Formspree, which rejects it if reCAPTCHA is on without a custom key.
+- Project thumbnails share one frame, so copy an existing one to add a project. Keep the main part in the middle, as phones crop it to a square.
 - When adding or removing a page, update both the menu in `components/layout/site-nav.tsx` and `app/sitemap.ts`.
 - `sitemap.ts` and `robots.ts` need `dynamic = "force-static"`, or the static export fails.
 - Keep `public/googleac7f5bde5f418c79.html`: it verifies the site in Google Search Console.

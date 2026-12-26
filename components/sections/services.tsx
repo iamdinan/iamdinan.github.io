@@ -14,7 +14,9 @@ export function Services({ isPage }: SectionProps) {
             >
               {title}
             </ItemHeading>
-            <p className="mt-2 text-muted">{description}</p>
+            <p className="mt-2 text-muted sm:text-justify sm:hyphens-auto">
+              {description}
+            </p>
           </li>
         ))}
       </ul>
