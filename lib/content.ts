@@ -108,7 +108,14 @@ export const experience = [
     role: "Trainee Software Engineer",
     company: "D. Samson & Sons",
     description:
-      "Primary engineer on a customer feedback platform for DSI showrooms, with analytics dashboards and automated reports. Built with React, Node.js and MySQL.",
+      "Primary engineer on a full-stack customer feedback platform for DSI showrooms, built with React, Node.js and MySQL. I worked with the engineering team through the full development lifecycle, from gathering requirements to testing and deployment.",
+    highlights: [
+      "Developed and deployed the platform that showrooms use to collect customer feedback.",
+      "Built analytics dashboards for monitoring showroom and employee performance.",
+      "Automated report generation to support data-driven decisions.",
+      "Built CSV data uploads with validation to keep records accurate and consistent.",
+      "Added IP-based rate limiting to control excessive feedback submissions.",
+    ],
     period: "Nov 2024 - May 2025",
   },
 ];
