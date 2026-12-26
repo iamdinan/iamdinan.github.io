@@ -6,7 +6,8 @@
 - `components/`: `layout/` (around every page), `sections/` (page content), `ui/` (shared pieces).
 - `lib/content.ts`: services, projects, experience, tech stack and profile text.
 - `lib/validate-contact.ts`: contact form limits and error messages.
-- `lib/seasonal.ts`: turns the snow and wreath on or off.
+- `lib/seasonal.ts`: picks the seasonal decorations (`christmas`, `new-year`, `halloween` or `none`).
+- `components/layout/seasonal/`: one file per season. To add one, copy a season's file, then add its name to `lib/seasonal.ts` and `seasonal.tsx`.
 - `public/projects/`: a drawn 480x360 SVG thumbnail for each project.
 - `app/sitemap.ts`, `app/robots.ts`, and the Person data in `app/(site)/page.tsx` are for search engines.
 

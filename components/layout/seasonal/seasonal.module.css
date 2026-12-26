@@ -1,4 +1,4 @@
-.snow {
+.sky {
   position: fixed;
   inset: 0;
   z-index: 5; /* Above the page, below the menu. */
@@ -6,33 +6,32 @@
   pointer-events: none;
 }
 
-.flake {
+.item {
   position: absolute;
-  top: -10px;
+  top: calc(var(--size) * -1);
   left: var(--x);
   width: var(--size);
   height: var(--size);
-  border-radius: 50%;
-  background: white;
+  rotate: var(--tilt, 0deg);
   opacity: var(--opacity);
   animation: fall var(--duration) linear var(--delay) infinite;
 }
 
 /* Phones are a fraction of a laptop's width, so the full amount hides the text. */
 @media (width < 40rem) {
-  .flake:not(:nth-child(3n)) {
+  .item:not(:nth-child(3n)) {
     display: none;
   }
 }
 
 @keyframes fall {
   to {
-    transform: translate(var(--drift), 105svh);
+    translate: var(--drift) calc(105svh + var(--size));
   }
 }
 
-/* Sits in the right-hand margin beside the content column. */
-.wreath {
+/* Hangs in the right-hand margin beside the content column. */
+.corner {
   position: fixed;
   top: 0;
   right: calc((100vw - var(--container-content)) / 4);
@@ -53,19 +52,19 @@
   }
 }
 
-/* Only when the margin is wide enough to hold the wreath
+/* Only when the margin is wide enough to hold it
    (content column plus about 150px each side). */
 @media (width < 1400px) {
-  .wreath {
+  .corner {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snow {
+  .sky {
     display: none;
   }
-  .wreath {
+  .corner {
     animation: none;
   }
 }

@@ -1,7 +1,7 @@
 import { ProfileCard } from "@/components/layout/profile-card";
+import { Seasonal } from "@/components/layout/seasonal/seasonal";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
-import { Winter } from "@/components/layout/winter";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
@@ -12,7 +12,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         <main>{children}</main>
       </div>
       <SiteFooter />
-      <Winter />
+      <Seasonal />
     </div>
   );
 }

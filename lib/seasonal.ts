@@ -1,5 +1,7 @@
+export type Season = "christmas" | "new-year" | "halloween" | "none";
+
 /**
- * Seasonal decorations. Flip to `false` and push to turn them off.
- * The snow and wreath live in `components/layout/winter.tsx`.
+ * Seasonal decorations. Change this one word and push to swap them, or use
+ * "none" to turn them off. Each season is drawn in `components/layout/seasonal/`.
  */
-export const showWinter = true;
+export const season: Season = "christmas";
