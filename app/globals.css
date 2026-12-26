@@ -52,6 +52,33 @@ html {
   }
 }
 
+/*
+ * Slides a <details> open and closed. Browsers without support, and people who
+ * prefer reduced motion, get the usual instant toggle.
+ */
+@utility expand {
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    @media (prefers-reduced-motion: no-preference) {
+      interpolate-size: allow-keywords;
+
+      &::details-content {
+        height: 0;
+        opacity: 0;
+        overflow-y: clip; /* Only vertical, so focus outlines aren't cut off. */
+        transition:
+          height 300ms ease,
+          opacity 300ms ease,
+          content-visibility 300ms allow-discrete;
+      }
+
+      &[open]::details-content {
+        height: auto;
+        opacity: 1;
+      }
+    }
+  }
+}
+
 @keyframes reveal-in {
   from {
     opacity: 0;

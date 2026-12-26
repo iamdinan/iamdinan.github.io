@@ -6,7 +6,6 @@ import {
   type ReactNode,
   type SubmitEvent,
 } from "react";
-import { ExternalLink } from "@/components/ui/external-link";
 import { contactFormUrl, profile } from "@/lib/content";
 import {
   limits,
@@ -87,7 +86,7 @@ export function ContactForm() {
       method="post"
       noValidate
       onSubmit={handleSubmit}
-      className="reveal grid w-full gap-x-5 gap-y-6 sm:grid-cols-2"
+      className="grid w-full gap-x-5 gap-y-6 sm:grid-cols-2"
     >
       <Field field="name" label="Name" error={errors.name}>
         <input
@@ -138,12 +137,12 @@ export function ContactForm() {
         {status === "failed" && (
           <>
             Your message couldn&apos;t be sent. Please try again, or{" "}
-            <ExternalLink
-              href={profile.linkedin}
+            <a
+              href={`mailto:${profile.email}`}
               className="text-orange underline underline-offset-4"
             >
-              message me on LinkedIn
-            </ExternalLink>
+              email me
+            </a>
             .
           </>
         )}
