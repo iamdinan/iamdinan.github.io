@@ -10,9 +10,10 @@ const rows = [-22, -11, 0, 11, 22].map((offset) => ({
 
 /** Drifting confetti in the site's colours and a gold mirror ball. */
 export const newYear: SeasonDesign = {
-  falling: {
+  items: {
+    motion: "fall",
     shape: <rect x="6" y="2" width="12" height="20" rx="2" fill="currentColor" />,
-    colors: ["#f5c04a", "#f46c38", "#ffffff"],
+    colors: ["#f5c04a", "var(--color-orange)", "white"],
     count: 45,
     size: [6, 12],
     opacity: [0.3, 0.7],

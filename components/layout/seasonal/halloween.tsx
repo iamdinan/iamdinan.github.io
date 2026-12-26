@@ -2,7 +2,8 @@ import type { SeasonDesign } from "./design";
 
 /** Drifting autumn leaves and a smiling pumpkin. */
 export const halloween: SeasonDesign = {
-  falling: {
+  items: {
+    motion: "fall",
     shape: (
       <>
         <path
@@ -18,7 +19,7 @@ export const halloween: SeasonDesign = {
         />
       </>
     ),
-    colors: ["#f46c38", "#f5c04a", "#c9521f"],
+    colors: ["var(--color-orange)", "#f5c04a", "#c9521f"],
     count: 30,
     size: [12, 20],
     opacity: [0.3, 0.6],

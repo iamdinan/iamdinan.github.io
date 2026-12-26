@@ -32,7 +32,8 @@ const berries = [30, 100, 160, 215, 330].flatMap((angle) => {
 
 /** Falling snow and a wreath. */
 export const christmas: SeasonDesign = {
-  falling: {
+  items: {
+    motion: "fall",
     shape: <circle cx="12" cy="12" r="12" fill="white" />,
     count: 60,
     size: [2, 6],

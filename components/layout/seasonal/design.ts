@@ -1,15 +1,20 @@
 import type { ReactNode } from "react";
 
-type Range = [min: number, max: number];
+export type Range = [min: number, max: number];
+
+/** Fall down the page, or twinkle nearly in place behind the text. */
+export type Motion = "fall" | "twinkle";
 
 /** What a season supplies. The movement is shared, in `seasonal.tsx`. */
 export type SeasonDesign = {
-  falling: {
+  /** Small shapes spread across the page. */
+  items: {
+    motion: Motion;
     /** SVG shapes drawn in a 24x24 box. */
     shape: ReactNode;
     /** Colours shared out between items, for shapes filled with `currentColor`. */
     colors?: string[];
-    /** How many fall at once. Phones show a third of them. */
+    /** How many there are. Phones show a third of them. */
     count: number;
     /** Width in pixels. */
     size: Range;
@@ -21,7 +26,7 @@ export type SeasonDesign = {
    * SVG shapes that hang in the top-right margin and sway. Drawn in a 120x135
    * box, hanging from the middle of its top edge.
    */
-  corner: ReactNode;
+  corner?: ReactNode;
 };
 
 /** One decimal is plenty, and keeps the page's HTML small. */

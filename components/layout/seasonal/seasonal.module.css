@@ -6,15 +6,28 @@
   pointer-events: none;
 }
 
+/* Behind the text, as items that stay put could sit on a word for good. */
+.twinkle {
+  z-index: -1;
+}
+
 .item {
   position: absolute;
-  top: calc(var(--size) * -1);
   left: var(--x);
   width: var(--size);
   height: var(--size);
   rotate: var(--tilt, 0deg);
   opacity: var(--opacity);
+}
+
+.fall .item {
+  top: calc(var(--size) * -1);
   animation: fall var(--duration) linear var(--delay) infinite;
+}
+
+.twinkle .item {
+  top: var(--y);
+  animation: twinkle var(--duration) ease-in-out var(--delay) infinite alternate;
 }
 
 /* Phones are a fraction of a laptop's width, so the full amount hides the text. */
@@ -27,6 +40,13 @@
 @keyframes fall {
   to {
     translate: var(--drift) calc(105svh + var(--size));
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: calc(var(--opacity) * 0.15);
+    translate: var(--drift) -4px;
   }
 }
 
@@ -61,8 +81,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sky {
+  .fall {
     display: none;
+  }
+  .twinkle .item {
+    animation: none;
   }
   .corner {
     animation: none;
