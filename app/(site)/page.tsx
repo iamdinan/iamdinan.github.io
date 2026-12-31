@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Contact } from "@/components/sections/contact";
 import { Experience } from "@/components/sections/experience";
 import { Home } from "@/components/sections/home";
+import { Overview } from "@/components/sections/overview";
 import { Projects } from "@/components/sections/projects";
-import { Services } from "@/components/sections/services";
 import { profile, siteUrl } from "@/lib/content";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -30,7 +30,7 @@ export default function HomePage() {
       />
       {/* Each fills a screen, so they need no gap between them. */}
       <Home />
-      <Services />
+      <Overview />
       <Projects />
       <Experience />
       <Contact />

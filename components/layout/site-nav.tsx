@@ -4,6 +4,7 @@ import { Equal, X } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const links = [
+  { id: "overview", label: "Overview" },
   { id: "contact", label: "Contact" },
 ];
 

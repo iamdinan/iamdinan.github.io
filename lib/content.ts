@@ -1,11 +1,4 @@
 import {
-  AppWindow,
-  PanelsTopLeft,
-  RefreshCw,
-  Rocket,
-  type LucideIcon,
-} from "lucide-react";
-import {
   siCloudflare,
   siDocker,
   siExpress,
@@ -38,33 +31,11 @@ export const profile = {
 // Formspree emails contact form messages to Dinan. The ID is public.
 export const contactFormUrl = "https://formspree.io/f/xlgqearo";
 
-type Service = { title: string; description: string; icon: LucideIcon };
-
-export const services: Service[] = [
-  {
-    title: "Marketing & Content Sites",
-    description:
-      "Fast websites that present your business clearly, look great on every device and help customers find you online.",
-    icon: PanelsTopLeft,
-  },
-  {
-    title: "Web Apps & Dashboards",
-    description:
-      "Web apps, dashboards and APIs tailored to your workflow, so your team can manage everyday tasks with less effort.",
-    icon: AppWindow,
-  },
-  {
-    title: "Redesigns & Migrations",
-    description:
-      "A modern design and technology stack for your existing website, with your content carefully carried over to the new version.",
-    icon: RefreshCw,
-  },
-  {
-    title: "Deployment & Automation",
-    description:
-      "Reliable hosting, safe updates and practical automations that keep your site running smoothly and reduce repetitive work.",
-    icon: Rocket,
-  },
+/** The overview section's paragraphs. Text between ** shows in bold. */
+export const overview = [
+  "Most of what I know, I taught myself by building things and putting them in front of real people. I like seeing a project through, from the first conversation about what's needed to the day it goes live.",
+  "I usually work with **React**, **Next.js** and **Tailwind CSS** on the front end, and **Node.js**, **Express** or **Python** behind it, with **PostgreSQL**, **MySQL** or **MongoDB** holding the data. I care about the parts nobody sees: clean APIs, secure logins, careful validation and proper tests. **Docker**, **Google Cloud**, **Vercel** and **Cloudflare** take it from there.",
+  "I've also done this in a team, as the primary engineer on a customer feedback platform during my internship at **D. Samson & Sons (Pvt) Ltd**.",
 ];
 
 type Project = {
