@@ -134,7 +134,9 @@ export function ContactForm() {
           {status === "sending" ? "Sending..." : "Send message"}
         </button>
         <p role="status" className="text-muted">
-          {status === "sent" && "Thanks! Your message was sent."}
+          {status === "sent" && (
+            <span className="text-success">Thanks! Your message was sent.</span>
+          )}
           {status === "failed" && (
             <>
               Your message couldn&apos;t be sent. Please try again, or{" "}

@@ -7,6 +7,7 @@
   --color-faded: #656262;
   --color-accent: #818cf8;
   --color-error: #ff9b9b;
+  --color-success: #86efac;
 
   /* Width of the page's content column: grows at half the screen's pace, up to a limit. */
   --container-content: min(50vw + 464px, 1424px);
