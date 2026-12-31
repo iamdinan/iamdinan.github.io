@@ -26,6 +26,7 @@ export const profile = {
   email: "dinan.mirror@gmail.com",
   github: "https://github.com/iamdinan",
   linkedin: "https://www.linkedin.com/in/dinan-dilmith",
+  discord: "https://discord.com/users/766992048120135701",
 };
 
 // Formspree emails contact form messages to Dinan. The ID is public.
