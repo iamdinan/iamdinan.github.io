@@ -43,6 +43,7 @@ type Project = {
   description: string;
   url: string;
   image: string;
+  tags: string[];
 };
 
 export const projects: Project[] = [
@@ -50,26 +51,97 @@ export const projects: Project[] = [
     name: "PawFinder",
     description: "Community app for posting and finding missing cats and dogs.",
     url: "https://paw-finder-iota.vercel.app",
-    image: "/projects/pawfinder.svg",
+    image: "/projects/pawfinder.webp",
+    tags: ["Next.js", "PostgreSQL", "Better Auth", "Brevo"],
   },
   {
     name: "ApplyFlow",
     description:
       "Job application tracker with a kanban board, reminders and response-rate insights.",
     url: "https://apply-flow-murex.vercel.app",
-    image: "/projects/applyflow.svg",
+    image: "/projects/applyflow.webp",
+    tags: ["Next.js", "PostgreSQL", "Mantine", "Google Auth"],
   },
   {
     name: "Lumina",
     description: "TV series tracker with episode progress and watch stats.",
     url: "https://lumina-tv-tracker.vercel.app",
-    image: "/projects/lumina.svg",
+    image: "/projects/lumina.webp",
+    tags: ["React", "Express", "PostgreSQL", "TMDB API"],
   },
   {
     name: "Sonus",
     description: "Music recommendations based on your mood, with audio previews.",
     url: "https://sonus-music-recommender.vercel.app",
-    image: "/projects/sonus.svg",
+    image: "/projects/sonus.webp",
+    tags: ["React", "Framer Motion", "Vite", "iTunes API"],
+  },
+  {
+    name: "Pit to Grid",
+    description: "3D Formula 1 garage where you can style a McLaren MP4/5, then drive or race it.",
+    url: "https://pit-2-grid.vercel.app",
+    image: "/projects/pit2grid.webp",
+    tags: ["React", "Three.js", "React Three Fiber"],
+  },
+  {
+    name: "MovIQ",
+    description: "Movie guessing game that gives you up to three clues.",
+    url: "https://moviq-gtm.vercel.app",
+    image: "/projects/moviq.webp",
+    tags: ["React", "FastAPI", "TMDB API"],
+  },
+  {
+    name: "MerryMinder",
+    description: "Christmas countdown set in a playful scene where everything reacts to you.",
+    url: "https://merryminder.pages.dev",
+    image: "/projects/merryminder.webp",
+    tags: ["HTML", "CSS", "JavaScript"],
+  },
+];
+
+/** Projects without a site to visit. `url` is the code on GitHub. */
+export const moreProjects: Omit<Project, "image">[] = [
+  {
+    name: "Tuk Tracker API",
+    description:
+      "Prototype API for tracking three-wheelers in Sri Lanka, designed with police use in mind.",
+    url: "https://github.com/iamdinan/Tuk-Tracker-API",
+    tags: ["Express", "MongoDB", "JWT"],
+  },
+  {
+    name: "SLSEA API",
+    description:
+      "API for monitoring solar power generation across Sri Lanka, down to each installation.",
+    url: "https://github.com/iamdinan/SLSEA-API",
+    tags: ["Express", "MongoDB", "Swagger"],
+  },
+  {
+    name: "Census Income Prediction",
+    description:
+      "Machine learning pipeline that uses census data to predict who earns over $50K.",
+    url: "https://github.com/iamdinan/Census-Income-Prediction",
+    tags: ["PySpark", "Spark ML", "Jupyter"],
+  },
+  {
+    name: "Spam Email Detection",
+    description:
+      "API that tells spam from real email, using a model trained with Naive Bayes.",
+    url: "https://github.com/iamdinan/Spam-Email-Detection",
+    tags: ["scikit-learn", "Flask", "Express"],
+  },
+  {
+    name: "Trakt Ratings Remover",
+    description:
+      "Script that clears every rating from a Trakt account, after saving a backup.",
+    url: "https://github.com/iamdinan/Trakt-rating-remover",
+    tags: ["Python", "Trakt API"],
+  },
+  {
+    name: "Cedric",
+    description:
+      "Windows voice assistant that opens apps, sites and files, with speech processed offline.",
+    url: "https://github.com/iamdinan/CEDRIC",
+    tags: ["Python", "Vosk"],
   },
 ];
 
