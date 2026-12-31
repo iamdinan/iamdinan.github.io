@@ -193,7 +193,7 @@ export const education = [
   },
 ];
 
-/** Newest first. `url` is the issuer's page that proves it, and `badge` is the issuer's own image. */
+/** Newest first, with English last. `url` is the issuer's page that proves it, and `badge` is the issuer's own image. */
 export const certifications = [
   {
     name: "Claude Code 101",
@@ -208,13 +208,6 @@ export const certifications = [
     date: "Dec 2026",
     url: "https://academy.claude.com/verify/247d3baff62e2cf6e59bce6b019dbdf3",
     badge: "/certifications/claude-101.webp",
-  },
-  {
-    name: "English, C2 Proficient",
-    issuer: "EF SET",
-    date: "Aug 2024",
-    url: "https://cert.efset.org/dYta7e",
-    badge: "/certifications/ef-set.webp",
   },
   {
     name: "API Fundamentals Student Expert",
@@ -236,6 +229,13 @@ export const certifications = [
     date: "May 2024",
     url: "https://www.credly.com/badges/b3ee4967-b5c6-44f9-97f1-2a9551cea0cc/public_url",
     badge: "/certifications/cisco-cybersecurity.webp",
+  },
+  {
+    name: "English, C2 Proficient",
+    issuer: "EF SET",
+    date: "Aug 2024",
+    url: "https://cert.efset.org/dYta7e",
+    badge: "/certifications/ef-set.webp",
   },
 ];
 
