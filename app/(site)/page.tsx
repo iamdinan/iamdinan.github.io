@@ -83,7 +83,7 @@ export default function HomePage() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      {/* Each fills a screen, so they need no gap between them. */}
+      {/* Each brings its own spacing, so they need no gap between them. */}
       <Home />
       <Overview />
       <Projects />
