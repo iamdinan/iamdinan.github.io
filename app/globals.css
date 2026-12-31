@@ -3,18 +3,18 @@
 @theme {
   --color-ink: #151312;
   --color-surface: #211f1e;
-  --color-field: #b6b4bd;
   --color-muted: #998f8f;
   --color-faded: #656262;
-  --color-orange: #f46c38;
+  --color-accent: #818cf8;
   --color-error: #ff9b9b;
+  --color-success: #86efac;
 
-  /* Width of the page's content column. */
-  --container-content: 1108px;
+  /* Width of the page's content column: grows at half the screen's pace, up to a limit. */
+  --container-content: min(50vw + 464px, 1424px);
 }
 
 @theme inline {
-  --font-sans: var(--font-poppins);
+  --font-sans: var(--font-google-sans);
 }
 
 html {
@@ -23,6 +23,10 @@ html {
   --reveal-distance: 10rem;
   /* Keeps focused items clear of those edges. */
   scroll-padding-block: var(--reveal-distance);
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 
   /* Small screens can't spare as much, least of all phones on their side. */
   @media (width < 64rem) {
@@ -52,30 +56,66 @@ html {
   }
 }
 
+/* The size and colour of the page's main text. */
+@utility body-text {
+  @apply text-muted sm:text-lg lg:leading-relaxed xl:text-xl;
+}
+
 /*
- * Slides a <details> open and closed. Browsers without support, and people who
- * prefer reduced motion, get the usual instant toggle.
+ * Justifies text into an even block, sharing the space between letters so no
+ * word gap is large. Phones are too narrow for it, so they stay left-aligned.
  */
-@utility expand {
-  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
-    @media (prefers-reduced-motion: no-preference) {
-      interpolate-size: allow-keywords;
+@utility boxed {
+  text-wrap: pretty;
 
-      &::details-content {
-        height: 0;
-        opacity: 0;
-        overflow-y: clip; /* Only vertical, so focus outlines aren't cut off. */
-        transition:
-          height 300ms ease,
-          opacity 300ms ease,
-          content-visibility 300ms allow-discrete;
-      }
+  @media (width >= 40rem) {
+    text-align: justify;
+    text-justify: inter-character;
+    text-wrap: wrap;
+    hyphens: auto;
+  }
+}
 
-      &[open]::details-content {
-        height: auto;
-        opacity: 1;
-      }
-    }
+/* Used by the greeting's cursor. */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Used by the symbols on the home section and the preloader: each has a sixth of the loop. */
+@keyframes symbol {
+  0%,
+  16.7%,
+  100% {
+    opacity: 0;
+    scale: 0.9;
+  }
+
+  1%,
+  15.7% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Used by the home section's strip of technologies. */
+@keyframes marquee {
+  to {
+    translate: -100%;
+  }
+}
+
+/* Used by the preloader. */
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
   }
 }
 
@@ -94,6 +134,11 @@ html {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-orange);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
 }

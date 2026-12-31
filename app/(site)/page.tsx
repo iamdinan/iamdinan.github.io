@@ -1,41 +1,96 @@
 import type { Metadata } from "next";
+import { Certifications } from "@/components/sections/certifications";
 import { Contact } from "@/components/sections/contact";
+import { Education } from "@/components/sections/education";
 import { Experience } from "@/components/sections/experience";
-import { Hero } from "@/components/sections/hero";
+import { Home } from "@/components/sections/home";
+import { Overview } from "@/components/sections/overview";
 import { Projects } from "@/components/sections/projects";
-import { Services } from "@/components/sections/services";
-import { TechStack } from "@/components/sections/tech-stack";
-import { profile, siteUrl } from "@/lib/content";
+import {
+  certifications,
+  education,
+  mainStack,
+  profile,
+  siteUrl,
+} from "@/lib/content";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-// Tells search engines who this site is about, and links the GitHub and LinkedIn profiles.
-const personJsonLd = {
+const homeUrl = `${siteUrl}/`;
+
+const toSchool = ({ school }: (typeof education)[number]) => ({
+  "@type": "CollegeOrUniversity",
+  name: school,
+});
+const hasGraduated = ({ courses }: (typeof education)[number]) =>
+  courses.every(({ period }) => period.startsWith("Graduated"));
+
+// Tells search engines the site's name and who it's about. Built from the
+// page's own content, so the two stay in step.
+const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  url: `${siteUrl}/`,
-  image: `${siteUrl}/profile.webp`,
-  jobTitle: "Full-stack Developer",
-  address: { "@type": "PostalAddress", addressCountry: "LK" },
-  sameAs: [profile.github, profile.linkedin],
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${homeUrl}#website`,
+      name: profile.name,
+      url: homeUrl,
+      inLanguage: "en",
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${homeUrl}#page`,
+      url: homeUrl,
+      isPartOf: { "@id": `${homeUrl}#website` },
+      mainEntity: { "@id": `${homeUrl}#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${homeUrl}#person`,
+      name: profile.name,
+      url: homeUrl,
+      image: `${siteUrl}/overview/dinan.webp`,
+      jobTitle: profile.role,
+      description: profile.about,
+      address: { "@type": "PostalAddress", addressCountry: "LK" },
+      sameAs: [profile.github, profile.linkedin],
+      affiliation: education
+        .filter((entry) => !hasGraduated(entry))
+        .map(toSchool),
+      alumniOf: education.filter(hasGraduated).map(toSchool),
+      knowsAbout: [
+        "Software engineering",
+        "Back-end development",
+        "API integration",
+        ...mainStack.map(({ title }) => title),
+      ],
+      hasCredential: certifications.map(({ name, issuer, url }) => ({
+        "@type": "EducationalOccupationalCredential",
+        name,
+        url,
+        recognizedBy: { "@type": "Organization", name: issuer },
+      })),
+    },
+  ],
 };
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col gap-20 sm:gap-28 lg:gap-32">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Hero />
-      <Services />
+      {/* Each fills a screen, so they need no gap between them. */}
+      <Home />
+      <Overview />
       <Projects />
       <Experience />
-      <TechStack />
+      <Education />
+      <Certifications />
       <Contact />
-    </div>
+    </>
   );
 }

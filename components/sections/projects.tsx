@@ -1,44 +1,61 @@
 import Image from "next/image";
-import { ExternalLink } from "@/components/ui/external-link";
-import { LinkArrow } from "@/components/ui/link-arrow";
-import { ItemHeading, Section, type SectionProps } from "@/components/ui/section";
-import { projects } from "@/lib/content";
+import { ArrowLink } from "@/components/ui/arrow-link";
+import { Carousel } from "@/components/ui/carousel";
+import { HoverCard } from "@/components/ui/hover-card";
+import { Panel } from "@/components/ui/panel";
+import { Tags } from "@/components/ui/tags";
+import { moreProjects, projects } from "@/lib/content";
 
-export function Projects({ isPage }: SectionProps) {
+export function Projects() {
   return (
-    <Section isPage={isPage} first="Recent" second="Projects">
-      {/* Negative margin lines the content up with the heading, not the hover box. */}
-      <ul className="-m-4 flex flex-col gap-2">
-        {projects.map(({ name, description, url, image }) => (
-          <li key={name} className="reveal">
-            <ExternalLink
-              href={url}
-              className="group relative flex items-start gap-4 rounded-2xl p-4 transition-colors hover:bg-white/5 sm:items-center sm:gap-5"
-            >
+    <Panel id="projects" title="Projects">
+      <Carousel label="projects">
+        {projects.map(({ name, description, url, image, tags }) => (
+          <li
+            key={name}
+            // On desktop, the card and its image follow the screen's height so it all fits.
+            className="flex w-[85%] shrink-0 snap-start sm:w-96 lg:w-[clamp(24rem,(100svh-36.25rem)*1.9,32rem)]"
+          >
+            <div className="flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface">
               <Image
                 src={image}
-                alt=""
-                width={480}
-                height={360}
-                className="aspect-square w-24 shrink-0 rounded-lg object-cover sm:aspect-[4/3] sm:w-40"
+                alt={`Screenshot of ${name}`}
+                width={1440}
+                height={900}
+                className="aspect-[1.62] w-full object-cover object-top lg:max-h-[max(8rem,100svh-34.5rem)]"
               />
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <ItemHeading
-                  isPage={isPage}
-                  className="text-xl font-semibold max-sm:pr-8 sm:text-2xl"
-                >
-                  {name}
-                </ItemHeading>
-                <p className="text-muted max-sm:text-[0.9375rem]">
-                  {description}
-                </p>
+              <div className="flex flex-1 flex-col gap-1 p-5">
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="text-xl font-semibold">{name}</h3>
+                  <ArrowLink
+                    href={url}
+                    label="Live"
+                    hiddenLabel={`site of ${name}`}
+                  />
+                </div>
+                <p className="text-pretty text-muted">{description}</p>
+                <Tags tags={tags} />
               </div>
-              {/* On phones, sits beside the name so the description gets the full width. */}
-              <LinkArrow className="size-6 shrink-0 self-start max-sm:absolute max-sm:top-4 max-sm:right-4" />
-            </ExternalLink>
+            </div>
           </li>
         ))}
+      </Carousel>
+
+      {/* Projects without a live site, so these link to their code. */}
+      <ul className="-mt-4 grid gap-5 sm:-mt-8 sm:grid-cols-2 lg:grid-cols-3">
+        {moreProjects.map(({ name, description, url, tags }) => (
+          <HoverCard key={name} className="flex-col gap-1">
+            <div className="flex items-center justify-between gap-4">
+              <h3 className="text-lg font-semibold transition-colors group-hover/card:text-accent">
+                {name}
+              </h3>
+              <ArrowLink href={url} label="Code" hiddenLabel={`of ${name}`} />
+            </div>
+            <p className="text-pretty text-muted">{description}</p>
+            <Tags tags={tags} />
+          </HoverCard>
+        ))}
       </ul>
-    </Section>
+    </Panel>
   );
 }

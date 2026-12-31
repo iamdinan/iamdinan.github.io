@@ -1,24 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Google_Sans } from "next/font/google";
 import Script from "next/script";
-import { siteUrl } from "@/lib/content";
+import { profile, siteUrl } from "@/lib/content";
 import "./globals.css";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+// A variable font, so one file covers every weight.
+const googleSans = Google_Sans({
+  variable: "--font-google-sans",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  // Next.js has no size data for this font, so it can't make a matching fallback.
+  adjustFontFallback: false,
+  fallback: ["sans-serif"], // Only shows while the font loads.
 });
 
-const socialTitle = "Dinan Dilmith | Full-stack Developer";
-const description =
-  "Freelance full-stack developer building websites, web apps and APIs. See live projects and services.";
+const title = `${profile.name} | ${profile.role}`;
+const description = profile.summary;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Dinan Dilmith", template: "%s | Dinan" },
+  title: {
+    default: title,
+    template: "%s | Dinan",
+  },
   description,
-  openGraph: { title: socialTitle, description, type: "website" },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: profile.name,
+    locale: "en_US",
+    type: "website",
+  },
   twitter: { card: "summary_large_image" },
 };
 
@@ -26,7 +38,12 @@ export const viewport: Viewport = { themeColor: "#151312" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${poppins.variable} antialiased`}>
+    <html
+      lang="en"
+      // Tells Next.js that `globals.css` turns on smooth scrolling.
+      data-scroll-behavior="smooth"
+      className={`${googleSans.variable} antialiased`}
+    >
       <body className="bg-ink font-sans text-white">
         {children}
         {/* Cloudflare Web Analytics, on the live site only. The token is public. */}

@@ -16,7 +16,7 @@ import {
 } from "@/lib/validate-contact";
 
 const controlStyles =
-  "w-full rounded-lg border border-transparent bg-field/20 px-4 py-3 text-white placeholder:text-field aria-invalid:border-error";
+  "w-full rounded-lg border border-white/10 bg-surface px-4 py-3 text-white placeholder:text-faded aria-invalid:border-error";
 
 type Status = "idle" | "sending" | "sent" | "failed";
 
@@ -86,7 +86,7 @@ export function ContactForm() {
       method="post"
       noValidate
       onSubmit={handleSubmit}
-      className="grid w-full gap-x-5 gap-y-6 sm:grid-cols-2"
+      className="reveal grid content-start gap-5 sm:grid-cols-2"
     >
       <Field field="name" label="Name" error={errors.name}>
         <input
@@ -112,8 +112,8 @@ export function ContactForm() {
       >
         <textarea
           {...controlProps("message")}
-          rows={5}
-          placeholder="What would you like to build?"
+          rows={6}
+          placeholder="What would you like to talk about?"
         />
       </Field>
       {/* Spam trap: people can't see it, and Formspree drops messages that fill it. */}
@@ -125,28 +125,32 @@ export function ContactForm() {
         aria-hidden
         className="hidden"
       />
-      <button
-        type="submit"
-        aria-disabled={status === "sending"}
-        className="cursor-pointer rounded-lg bg-orange px-6 py-3.5 font-semibold text-ink transition-opacity hover:opacity-90 aria-disabled:cursor-wait aria-disabled:opacity-60 sm:col-span-2"
-      >
-        {status === "sending" ? "Sending..." : "Submit"}
-      </button>
-      <p role="status" className="text-muted sm:col-span-2">
-        {status === "sent" && "Thanks! Your message was sent."}
-        {status === "failed" && (
-          <>
-            Your message couldn&apos;t be sent. Please try again, or{" "}
-            <a
-              href={`mailto:${profile.email}`}
-              className="text-orange underline underline-offset-4"
-            >
-              email me
-            </a>
-            .
-          </>
-        )}
-      </p>
+      <div className="flex flex-col gap-x-5 gap-y-3 sm:col-span-2 sm:flex-row sm:items-center">
+        <button
+          type="submit"
+          aria-disabled={status === "sending"}
+          className="cursor-pointer rounded-lg bg-accent px-6 py-3 font-semibold text-ink transition-opacity hover:opacity-90 aria-disabled:cursor-wait aria-disabled:opacity-60"
+        >
+          {status === "sending" ? "Sending..." : "Send message"}
+        </button>
+        <p role="status" className="text-muted">
+          {status === "sent" && (
+            <span className="text-success">Thanks! Your message was sent.</span>
+          )}
+          {status === "failed" && (
+            <>
+              Your message couldn&apos;t be sent. Please try again, or{" "}
+              <a
+                href={`mailto:${profile.email}`}
+                className="text-accent underline underline-offset-4"
+              >
+                email me
+              </a>
+              .
+            </>
+          )}
+        </p>
+      </div>
     </form>
   );
 }

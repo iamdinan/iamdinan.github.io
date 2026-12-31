@@ -1,4 +1,4 @@
-type BrandIconProps = { path: string; className?: string };
+type BrandIconProps = { path: string; className: string };
 
 export function BrandIcon({ path, className }: BrandIconProps) {
   return (
