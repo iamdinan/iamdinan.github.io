@@ -192,6 +192,52 @@ export const education = [
   },
 ];
 
+/** Newest first. `url` is the issuer's page that proves it, and `badge` is the issuer's own image. */
+export const certifications = [
+  {
+    name: "Claude Code 101",
+    issuer: "Claude Academy",
+    date: "Dec 2026",
+    url: "https://academy.claude.com/verify/2e5ce4756e8ddb2e865cbe978e55e854",
+    badge: "/certifications/claude-code-101.webp",
+  },
+  {
+    name: "Claude 101",
+    issuer: "Claude Academy",
+    date: "Dec 2026",
+    url: "https://academy.claude.com/verify/247d3baff62e2cf6e59bce6b019dbdf3",
+    badge: "/certifications/claude-101.webp",
+  },
+  {
+    name: "English, C2 Proficient",
+    issuer: "EF SET",
+    date: "Aug 2024",
+    url: "https://cert.efset.org/dYta7e",
+    badge: "/certifications/ef-set.webp",
+  },
+  {
+    name: "API Fundamentals Student Expert",
+    issuer: "Postman",
+    date: "May 2024",
+    url: "https://badges.parchment.com/public/assertions/gGMQvQLTQ3aikkN6CxiTKw",
+    badge: "/certifications/postman-student-expert.webp",
+  },
+  {
+    name: "IBM Cloud Essentials",
+    issuer: "IBM",
+    date: "May 2024",
+    url: "https://www.credly.com/badges/0fb00697-644c-4f1d-817c-3d1b587ea08b/public_url",
+    badge: "/certifications/ibm-cloud-essentials.webp",
+  },
+  {
+    name: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    date: "May 2024",
+    url: "https://www.credly.com/badges/b3ee4967-b5c6-44f9-97f1-2a9551cea0cc/public_url",
+    badge: "/certifications/cisco-cybersecurity.webp",
+  },
+];
+
 /** Scrolls along the bottom of the home section. */
 export const mainStack: SimpleIcon[] = [
   // Front end

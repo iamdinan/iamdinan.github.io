@@ -15,7 +15,7 @@ const googleSans = Google_Sans({
 
 const socialTitle = "Dinan Dilmith | Full-stack Developer";
 const description =
-  "Freelance full-stack developer building websites, web apps and APIs. See live projects and experience.";
+  "Freelance full-stack developer building websites, web apps and APIs. See live projects, experience and certifications.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

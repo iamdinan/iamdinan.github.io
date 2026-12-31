@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Certifications } from "@/components/sections/certifications";
 import { Contact } from "@/components/sections/contact";
 import { Education } from "@/components/sections/education";
 import { Experience } from "@/components/sections/experience";
@@ -35,6 +36,7 @@ export default function HomePage() {
       <Projects />
       <Experience />
       <Education />
+      <Certifications />
       <Contact />
     </>
   );
