@@ -11,7 +11,7 @@
 - `public/projects/`: a 1440x900 WebP screenshot of each project's live site.
 - `public/overview/`: the overview section's photo, as an 800px square WebP.
 - `public/certifications/`: each certificate's official badge, as a 256px square WebP. IBM's has extra background around it, so the rounded corners don't crowd it.
-- `app/sitemap.ts`, `app/robots.ts`, and the Person data in `app/(site)/page.tsx` are for search engines.
+- `app/sitemap.ts`, `app/robots.ts`, and the structured data in `app/(site)/page.tsx` are for search engines. The search title and description come from `profile` in `lib/content.ts`.
 
 ## Rules
 

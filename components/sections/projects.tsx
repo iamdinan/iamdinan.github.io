@@ -19,7 +19,7 @@ export function Projects() {
             <div className="flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface">
               <Image
                 src={image}
-                alt=""
+                alt={`Screenshot of ${name}`}
                 width={1440}
                 height={900}
                 className="aspect-[1.62] w-full object-cover object-top lg:max-h-[max(8rem,100svh-34.5rem)]"

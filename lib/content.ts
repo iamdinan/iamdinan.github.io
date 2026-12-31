@@ -21,6 +21,10 @@ export const siteUrl = "https://iamdinan.github.io";
 
 export const profile = {
   name: "Dinan Dilmith",
+  role: "Software Engineer",
+  /** Shows in search results and link previews, so keep it under 155 characters. */
+  summary:
+    "Final-year software engineering undergraduate from Sri Lanka, interested in back-end development and APIs. See my projects, experience and certifications.",
   about:
     "I'm a final-year software engineering undergraduate from Sri Lanka, drawn to work that holds up. I've built more than 40 projects, from personal scripts to hosted multi-user platforms. I'm most interested in software engineering, back-end development and API integration, though I'm open to non-technical roles too. Away from the keyboard, I'm a cinephile, a melophile and an aesthete.",
   email: "dinan.mirror@gmail.com",

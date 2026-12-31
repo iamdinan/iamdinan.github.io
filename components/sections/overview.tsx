@@ -20,7 +20,7 @@ export function Overview() {
         </div>
         <Image
           src="/overview/dinan.webp"
-          alt="Dinan from behind, looking at a lit-up clock tower building at night"
+          alt="Dinan Dilmith from behind, looking at a lit-up clock tower building at night"
           width={800}
           height={800}
           className="reveal w-full rounded-2xl sm:w-80 lg:w-3/4 lg:justify-self-center"
