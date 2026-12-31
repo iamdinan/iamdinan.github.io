@@ -15,7 +15,6 @@ const personJsonLd = {
   "@type": "Person",
   name: profile.name,
   url: `${siteUrl}/`,
-  image: `${siteUrl}/profile.webp`,
   jobTitle: "Full-stack Developer",
   address: { "@type": "PostalAddress", addressCountry: "LK" },
   sameAs: [profile.github, profile.linkedin],

@@ -1,58 +1,127 @@
 "use client";
 
-import {
-  Briefcase,
-  FolderOpen,
-  House,
-  Layers,
-  Mail,
-  Wrench,
-} from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Equal, X } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const links = [
-  { href: "/", label: "Home", icon: House },
-  { href: "/services", label: "Services", icon: Layers },
-  { href: "/projects", label: "Projects", icon: FolderOpen },
-  { href: "/experience", label: "Experience", icon: Briefcase },
-  { href: "/stack", label: "Tech stack", icon: Wrench },
-  { href: "/contact", label: "Contact", icon: Mail },
+  { id: "contact", label: "Contact" },
 ];
 
+const linkStyles =
+  "text-muted transition-colors hover:text-white aria-[current=location]:text-accent";
+
+// Turns once in 3D, like a coin, when the surrounding `group` is hovered.
+// Only hovering is animated, so it doesn't turn back.
+const turnStyles =
+  "inline-block transform-[perspective(3rem)_rotateY(0deg)] motion-safe:group-hover:transform-[perspective(3rem)_rotateY(360deg)] motion-safe:group-hover:transition-transform motion-safe:group-hover:duration-700";
+
+function onScroll(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true });
+  window.addEventListener("resize", callback);
+  return () => {
+    window.removeEventListener("scroll", callback);
+    window.removeEventListener("resize", callback);
+  };
+}
+
+/** The last section to have reached the top third of the screen. */
+function getActiveId() {
+  let activeId: string | undefined;
+  for (const section of document.querySelectorAll("main section[id]")) {
+    if (section.getBoundingClientRect().top > window.innerHeight / 3) break;
+    activeId = section.id;
+  }
+  return activeId;
+}
+
 export function SiteNav() {
-  // `trailingSlash` can leave a slash at the end of the path.
-  const pathname = usePathname().replace(/(.)\/$/, "$1");
+  // The section being read is highlighted in the menu.
+  const activeId = useSyncExternalStore(onScroll, getActiveId, () => undefined);
+  const current = (id: string) => (activeId === id ? "location" : undefined);
+
+  // Phones only: the links open in a panel under the bar.
+  const [isOpen, setIsOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const close = () => setIsOpen(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
 
   return (
-    <>
-      {/* On small screens the page runs under the menu, so fade it out there. */}
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-x-0 top-0 z-1 h-24 bg-linear-to-b from-ink from-60% to-transparent lg:hidden"
-      />
+    <header className="sticky top-0 z-10 border-b border-white/10 bg-ink/80 backdrop-blur-md">
       <nav
         aria-label="Main"
-        // On phones the menu is as wide as the content below it.
-        className="fixed top-4 left-1/2 z-10 -translate-x-1/2 rounded-2xl bg-surface/90 px-2 backdrop-blur max-sm:w-[calc(100%-3rem)] max-sm:max-w-sm lg:top-5"
+        className="mx-auto flex h-16 max-w-content items-center gap-6 px-6 md:gap-8 text-sm"
       >
-        <ul className="flex">
-          {links.map(({ href, label, icon: Icon }) => (
-            <li key={href} className="max-sm:flex-1">
-              <Link
-                href={href}
-                aria-current={pathname === href ? "page" : undefined}
-                className="group relative grid h-12 place-items-center rounded-xl transition-colors hover:text-accent aria-[current=page]:text-accent sm:w-12"
+        <a
+          href="#home"
+          onClick={close}
+          className="group text-xl font-semibold whitespace-nowrap text-accent md:text-[1.375rem] lg:text-[1.5625rem]"
+        >
+          Dinan Dilmith
+          <span aria-hidden className={`text-white ${turnStyles}`}>
+            {"/*"}
+          </span>
+        </a>
+
+        {/* The same size as the body text, but smaller on tablets so it fits. */}
+        <ul className="ml-auto hidden gap-4 whitespace-nowrap md:flex lg:gap-6 lg:text-lg xl:text-xl">
+          {links.map(({ id, label }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                aria-current={current(id)}
+                className={`py-2 ${linkStyles}`}
               >
-                <Icon aria-hidden className="size-5" />
-                <span className="pointer-events-none absolute top-full mt-2 rounded-md bg-white px-2 py-1 text-xs whitespace-nowrap text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                  {label}
-                </span>
-              </Link>
+                {label}
+              </a>
             </li>
           ))}
         </ul>
+
+        <button
+          ref={menuButton}
+          type="button"
+          aria-label="Menu"
+          aria-expanded={isOpen}
+          aria-controls="menu"
+          onClick={() => setIsOpen(!isOpen)}
+          className="-mr-1 ml-auto grid size-10 cursor-pointer place-items-center rounded-full border border-white/10 md:hidden"
+        >
+          {isOpen ? (
+            <X aria-hidden className="size-5" />
+          ) : (
+            <Equal aria-hidden className="size-5" />
+          )}
+        </button>
       </nav>
-    </>
+
+      <ul
+        id="menu"
+        hidden={!isOpen}
+        className="absolute inset-x-0 top-full max-h-[calc(100svh-4rem)] overflow-y-auto border-b border-white/10 bg-ink px-6 py-2 md:hidden"
+      >
+        {links.map(({ id, label }) => (
+          <li key={id} className="border-white/10 not-last:border-b">
+            <a
+              href={`#${id}`}
+              aria-current={current(id)}
+              onClick={close}
+              className={`block py-3.5 ${linkStyles}`}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </header>
   );
 }

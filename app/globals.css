@@ -9,8 +9,8 @@
   --color-accent: #818cf8;
   --color-error: #ff9b9b;
 
-  /* Width of the page's content column. */
-  --container-content: 1108px;
+  /* Width of the page's content column: grows at half the screen's pace, up to a limit. */
+  --container-content: min(50vw + 464px, 1424px);
 }
 
 @theme inline {
@@ -23,6 +23,10 @@ html {
   --reveal-distance: 10rem;
   /* Keeps focused items clear of those edges. */
   scroll-padding-block: var(--reveal-distance);
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 
   /* Small screens can't spare as much, least of all phones on their side. */
   @media (width < 64rem) {

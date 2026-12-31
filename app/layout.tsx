@@ -29,7 +29,12 @@ export const viewport: Viewport = { themeColor: "#151312" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${googleSans.variable} antialiased`}>
+    <html
+      lang="en"
+      // Tells Next.js that `globals.css` turns on smooth scrolling.
+      data-scroll-behavior="smooth"
+      className={`${googleSans.variable} antialiased`}
+    >
       <body className="bg-ink font-sans text-white">
         {children}
         {/* Cloudflare Web Analytics, on the live site only. The token is public. */}

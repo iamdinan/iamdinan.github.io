@@ -53,7 +53,7 @@
 /* Hangs in the right-hand margin beside the content column. */
 .corner {
   position: fixed;
-  top: 0;
+  top: 4rem; /* The menu bar's height. */
   right: calc((100vw - var(--container-content)) / 4);
   z-index: 5;
   width: 100px;
@@ -74,7 +74,7 @@
 
 /* Only when the margin is wide enough to hold it
    (content column plus about 150px each side). */
-@media (width < 1400px) {
+@media (width < 1528px) {
   .corner {
     display: none;
   }
