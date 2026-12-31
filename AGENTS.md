@@ -2,13 +2,14 @@
 
 ## Structure
 
-- `app/(site)/`: the home page shows every section; each section also has its own page.
+- `app/(site)/page.tsx`: the whole site is this one page, with every section in order.
 - `components/`: `layout/` (around every page), `sections/` (page content), `ui/` (shared pieces).
-- `lib/content.ts`: services, projects, experience, tech stack and profile text.
-- `lib/validate-contact.ts`: contact form limits and error messages.
+- `lib/content.ts`: projects, experience, education, certifications, technologies and profile text.
+- `app/globals.css`: colours, animations and the shared text styles (`body-text`, `boxed`, `reveal`).
 - `lib/seasonal.ts`: picks the seasonal decorations (`christmas`, `new-year`, `halloween`, `stars` or `none`).
 - `components/layout/seasonal/`: one file per season. To add one, copy a season's file, then add its name to `lib/seasonal.ts` and `seasonal.tsx`.
-- `public/projects/`: a drawn 480x360 SVG thumbnail for each project.
+- `public/projects/`: a 1440x900 WebP screenshot of each project's live site.
+- `public/certifications/`: each certificate's official badge, as a 256px square WebP. IBM's has extra background around it, so the rounded corners don't crowd it.
 - `app/sitemap.ts`, `app/robots.ts`, and the Person data in `app/(site)/page.tsx` are for search engines.
 
 ## Rules
@@ -16,9 +17,8 @@
 - Static export on GitHub Pages, so no server code. Keep `trailingSlash` on, and `cacheComponents` and `partialPrefetching` off.
 - Every push to `main` goes live.
 - After changing dependencies, run `npm ci --dry-run`. An out-of-sync `package-lock.json` fails the deploy, and `npm install` on Windows can cause it.
-- The contact form posts to Formspree, which rejects it if reCAPTCHA is on without a custom key.
-- Project thumbnails share one frame, so copy an existing one to add a project. Keep the main part in the middle, as phones crop it to a square.
-- When adding or removing a page, update both the menu in `components/layout/site-nav.tsx` and `app/sitemap.ts`.
+- Take project screenshots at 1440x900 with reduced motion on, so animations such as falling snow don't show.
+- The menu in `components/layout/site-nav.tsx` links to sections by `id`, so keep the two in step.
 - `sitemap.ts` and `robots.ts` need `dynamic = "force-static"`, or the static export fails.
 - Keep `public/googleac7f5bde5f418c79.html`: it verifies the site in Google Search Console.
 
