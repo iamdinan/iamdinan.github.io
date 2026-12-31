@@ -18,7 +18,7 @@ const socials = [
 ];
 
 const iconLinkStyles =
-  "grid size-11 place-items-center rounded-lg text-orange transition-colors hover:bg-ink/5";
+  "grid size-11 place-items-center rounded-lg text-accent transition-colors hover:bg-ink/5";
 
 export function ProfileCard() {
   const isHome = usePathname() === "/";
@@ -44,7 +44,7 @@ export function ProfileCard() {
         aria-hidden
         viewBox="0 0 200 90"
         fill="none"
-        className="absolute -top-2 left-0 w-40 text-orange sm:w-[200px]"
+        className="absolute -top-2 left-0 w-40 text-accent sm:w-[200px]"
       >
         <path
           d="M2 0c8 48 46 80 92 80s88-32 96-80"
@@ -62,7 +62,7 @@ export function ProfileCard() {
         <svg
           viewBox="0 0 150 80"
           fill="none"
-          className="absolute top-0 -left-6 h-20 w-[150px] text-orange"
+          className="absolute top-0 -left-6 h-20 w-[150px] text-accent"
         >
           <path
             d="M0 72c62 6 112-14 140-50"
@@ -71,7 +71,7 @@ export function ProfileCard() {
             strokeDasharray="9 8"
           />
         </svg>
-        <span className="absolute top-0 left-[108px] grid size-9 place-items-center rounded-full bg-orange">
+        <span className="absolute top-0 left-[108px] grid size-9 place-items-center rounded-full bg-accent">
           <CodeXml className="size-5" />
         </span>
       </div>

@@ -5,7 +5,7 @@ export function LinkArrow({ className }: { className: string }) {
   return (
     <ArrowUpRight
       aria-hidden
-      className={`text-orange transition-transform group-hover:translate-x-1/8 group-hover:-translate-y-1/8 ${className}`}
+      className={`text-accent transition-transform group-hover:translate-x-1/8 group-hover:-translate-y-1/8 ${className}`}
     />
   );
 }

@@ -20,7 +20,7 @@ export function Contact({ isPage }: SectionProps) {
           {/* Scales with the screen, so the address stays on one line on phones. */}
           <a
             href={`mailto:${profile.email}`}
-            className="group inline-flex items-center gap-1 text-[clamp(1rem,5.5vw,2rem)] font-semibold transition-colors hover:text-orange"
+            className="group inline-flex items-center gap-1 text-[clamp(1rem,5.5vw,2rem)] font-semibold transition-colors hover:text-accent"
           >
             {profile.email}
             <LinkArrow className="size-[1em]" />
@@ -32,13 +32,13 @@ export function Contact({ isPage }: SectionProps) {
           <summary className="group/link inline-flex cursor-pointer list-none items-center gap-2 text-muted [&::-webkit-details-marker]:hidden">
             <span>
               Prefer a form?{" "}
-              <span className="text-white underline underline-offset-4 transition-colors group-hover/link:text-orange">
+              <span className="text-white underline underline-offset-4 transition-colors group-hover/link:text-accent">
                 Write to me here
               </span>
             </span>
             <ChevronDown
               aria-hidden
-              className="size-5 text-orange transition-transform duration-300 group-open/form:rotate-180"
+              className="size-5 text-accent transition-transform duration-300 group-open/form:rotate-180"
             />
           </summary>
           <div className="mt-6">

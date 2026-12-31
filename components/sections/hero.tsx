@@ -31,7 +31,7 @@ export function Hero() {
         href="#contact"
         // Full width on phones, like the contact form's button.
         // Desktop usually shows it on load, so there it only fades out.
-        className="reveal lg:[animation-name:none,reveal-out] flex items-center justify-center gap-2 rounded-lg bg-orange px-6 py-3 font-semibold text-ink transition-opacity hover:opacity-90 sm:self-start"
+        className="reveal lg:[animation-name:none,reveal-out] flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 font-semibold text-ink transition-opacity hover:opacity-90 sm:self-start"
       >
         Let&apos;s build something
         <ArrowDown aria-hidden className="size-5" />

@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Google_Sans } from "next/font/google";
 import Script from "next/script";
 import { siteUrl } from "@/lib/content";
 import "./globals.css";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+// A variable font, so one file covers every weight.
+const googleSans = Google_Sans({
+  variable: "--font-google-sans",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  // Next.js has no size data for this font, so it can't make a matching fallback.
+  adjustFontFallback: false,
+  fallback: ["sans-serif"], // Only shows while the font loads.
 });
 
 const socialTitle = "Dinan Dilmith | Full-stack Developer";
@@ -26,7 +29,7 @@ export const viewport: Viewport = { themeColor: "#151312" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${poppins.variable} antialiased`}>
+    <html lang="en" className={`${googleSans.variable} antialiased`}>
       <body className="bg-ink font-sans text-white">
         {children}
         {/* Cloudflare Web Analytics, on the live site only. The token is public. */}

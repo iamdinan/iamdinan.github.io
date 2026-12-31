@@ -6,7 +6,7 @@
   --color-field: #b6b4bd;
   --color-muted: #998f8f;
   --color-faded: #656262;
-  --color-orange: #f46c38;
+  --color-accent: #818cf8;
   --color-error: #ff9b9b;
 
   /* Width of the page's content column. */
@@ -14,7 +14,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-poppins);
+  --font-sans: var(--font-google-sans);
 }
 
 html {
@@ -94,6 +94,11 @@ html {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-orange);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
 }

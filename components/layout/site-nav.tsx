@@ -42,7 +42,7 @@ export function SiteNav() {
               <Link
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
-                className="group relative grid h-12 place-items-center rounded-xl transition-colors hover:text-orange aria-[current=page]:text-orange sm:w-12"
+                className="group relative grid h-12 place-items-center rounded-xl transition-colors hover:text-accent aria-[current=page]:text-accent sm:w-12"
               >
                 <Icon aria-hidden className="size-5" />
                 <span className="pointer-events-none absolute top-full mt-2 rounded-md bg-white px-2 py-1 text-xs whitespace-nowrap text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">

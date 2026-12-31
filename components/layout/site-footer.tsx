@@ -13,7 +13,7 @@ export function SiteFooter() {
           Design inspired by{" "}
           <ExternalLink
             href="https://www.framer.com/@mejed-alkoutaini/"
-            className="group inline-flex items-center gap-1 font-semibold text-white transition-colors hover:text-orange"
+            className="group inline-flex items-center gap-1 font-semibold text-white transition-colors hover:text-accent"
           >
             Mejed Alkoutaini
             <LinkArrow className="size-4" />

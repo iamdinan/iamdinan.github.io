@@ -19,7 +19,7 @@ export const halloween: SeasonDesign = {
         />
       </>
     ),
-    colors: ["var(--color-orange)", "#f5c04a", "#c9521f"],
+    colors: ["#f46c38", "#f5c04a", "#c9521f"],
     count: 30,
     size: [12, 20],
     opacity: [0.3, 0.6],

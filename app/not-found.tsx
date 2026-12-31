@@ -11,7 +11,7 @@ export default function NotFound() {
       <p className="text-muted">This page doesn&apos;t exist or has moved.</p>
       <Link
         href="/"
-        className="rounded-lg bg-orange px-6 py-3 font-semibold text-ink transition-opacity hover:opacity-90"
+        className="rounded-lg bg-accent px-6 py-3 font-semibold text-ink transition-opacity hover:opacity-90"
       >
         Back to home
       </Link>

@@ -37,7 +37,7 @@ export function CopyButton({ value, subject }: CopyButtonProps) {
       <button
         type="button"
         onClick={copy}
-        className="flex min-w-28 cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold transition-colors hover:border-orange hover:text-orange"
+        className="flex min-w-28 cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
       >
         <Icon aria-hidden className="size-4" />
         {labels[status]}
