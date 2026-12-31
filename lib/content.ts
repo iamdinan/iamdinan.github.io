@@ -147,18 +147,17 @@ export const moreProjects: Omit<Project, "image">[] = [
 
 export const experience = [
   {
+    company: "D. Samson & Sons (Pvt) Ltd",
+    location: "Colombo 01, Sri Lanka",
     role: "Trainee Software Engineer",
-    company: "D. Samson & Sons",
-    description:
-      "Primary engineer on a full-stack customer feedback platform for DSI showrooms, built with React, Node.js and MySQL. I worked with the engineering team through the full development lifecycle, from gathering requirements to testing and deployment.",
+    period: "Nov 2024 – May 2025",
     highlights: [
-      "Developed and deployed the platform that showrooms use to collect customer feedback.",
-      "Built analytics dashboards for monitoring showroom and employee performance.",
-      "Automated report generation to support data-driven decisions.",
-      "Built CSV data uploads with validation to keep records accurate and consistent.",
-      "Added IP-based rate limiting to control excessive feedback submissions.",
+      "Built and launched a customer feedback platform as primary engineer, using React, Node.js and MySQL, to cover 200+ DSI showrooms across Sri Lanka.",
+      "Replaced manual collection and hand-built Excel sheets with one central system, where customers rate a showroom and its employees separately.",
+      "Gave managers dashboards and on-demand reports they can filter by rating, branch, district or employee, then download as Excel files.",
+      "Let admins update showrooms and employees in bulk: export the data, edit it in a spreadsheet and re-upload it as a CSV. Files with the wrong structure are rejected before they reach the database.",
+      "Kept ratings reliable by limiting repeated submissions from the same IP address.",
     ],
-    period: "Nov 2024 - May 2025",
   },
 ];
 
