@@ -6,8 +6,7 @@
 - `components/`: `layout/` (around every page), `sections/` (page content), `ui/` (shared pieces).
 - `lib/content.ts`: projects, experience, education, certifications, technologies and profile text.
 - `app/globals.css`: colours, animations and the shared text styles (`body-text`, `boxed`, `reveal`).
-- `lib/seasonal.ts`: picks the seasonal decorations (`christmas`, `new-year`, `halloween`, `stars` or `none`).
-- `components/layout/seasonal/`: one file per season. To add one, copy a season's file, then add its name to `lib/seasonal.ts` and `seasonal.tsx`.
+- `components/layout/stars.tsx`: the twinkling stars behind every page.
 - `public/projects/`: a 1440x900 WebP screenshot of each project's live site.
 - `public/overview/`: the overview section's photo, as an 800px square WebP.
 - `public/certifications/`: each certificate's official badge, as a 256px square WebP. IBM's has extra background around it, so the rounded corners don't crowd it.
