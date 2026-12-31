@@ -9,6 +9,7 @@
 - `lib/seasonal.ts`: picks the seasonal decorations (`christmas`, `new-year`, `halloween`, `stars` or `none`).
 - `components/layout/seasonal/`: one file per season. To add one, copy a season's file, then add its name to `lib/seasonal.ts` and `seasonal.tsx`.
 - `public/projects/`: a 1440x900 WebP screenshot of each project's live site.
+- `public/overview/`: the overview section's photo, as an 800px square WebP.
 - `public/certifications/`: each certificate's official badge, as a 256px square WebP. IBM's has extra background around it, so the rounded corners don't crowd it.
 - `app/sitemap.ts`, `app/robots.ts`, and the Person data in `app/(site)/page.tsx` are for search engines.
 
