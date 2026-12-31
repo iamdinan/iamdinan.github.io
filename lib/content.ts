@@ -161,6 +161,37 @@ export const experience = [
   },
 ];
 
+/** Newest first. */
+export const education = [
+  {
+    school: "Coventry University",
+    location: "Coventry, UK",
+    courses: [
+      {
+        title: "BSc (Hons) Computing",
+        period: "Apr 2025 – Apr 2027",
+        details: "Specializing in software engineering.",
+      },
+    ],
+  },
+  {
+    school: "National Institute of Business Management (NIBM)",
+    location: "Colombo, Sri Lanka",
+    courses: [
+      {
+        title: "Higher Diploma in Software Engineering",
+        period: "Graduated 2024",
+        details: "Finished with a merit pass.",
+      },
+      {
+        title: "Diploma in Software Engineering",
+        period: "Graduated 2023",
+        details: "Finished with a merit pass.",
+      },
+    ],
+  },
+];
+
 /** Scrolls along the bottom of the home section. */
 export const mainStack: SimpleIcon[] = [
   // Front end
