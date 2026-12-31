@@ -56,6 +56,56 @@ html {
   }
 }
 
+/* The size and colour of the page's main text. */
+@utility body-text {
+  @apply text-muted sm:text-lg lg:leading-relaxed xl:text-xl;
+}
+
+/*
+ * Justifies text into an even block, sharing the space between letters so no
+ * word gap is large. Phones are too narrow for it, so they stay left-aligned.
+ */
+@utility boxed {
+  text-wrap: pretty;
+
+  @media (width >= 40rem) {
+    text-align: justify;
+    text-justify: inter-character;
+    text-wrap: wrap;
+    hyphens: auto;
+  }
+}
+
+/* Used by the greeting's cursor. */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Used by the symbols on the home section and the preloader: each has a sixth of the loop. */
+@keyframes symbol {
+  0%,
+  16.7%,
+  100% {
+    opacity: 0;
+    scale: 0.9;
+  }
+
+  1%,
+  15.7% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Used by the home section's strip of technologies. */
+@keyframes marquee {
+  to {
+    translate: -100%;
+  }
+}
+
 /*
  * Slides a <details> open and closed. Browsers without support, and people who
  * prefer reduced motion, get the usual instant toggle.

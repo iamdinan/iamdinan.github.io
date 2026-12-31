@@ -6,14 +6,21 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import {
+  siCloudflare,
+  siDocker,
   siExpress,
+  siFirebase,
   siGit,
-  siHostinger,
+  siMongodb,
   siNeon,
   siNextdotjs,
   siNodedotjs,
+  siPostgresql,
   siPython,
+  siReact,
   siTailwindcss,
+  siVercel,
+  siVitest,
   type SimpleIcon,
 } from "simple-icons";
 
@@ -21,8 +28,8 @@ export const siteUrl = "https://iamdinan.github.io";
 
 export const profile = {
   name: "Dinan Dilmith",
-  intro:
-    "I design and develop fast, dependable websites and web applications for businesses. Whether you need a search-friendly website, a custom dashboard built around your workflow or a modern redesign of an existing site, I work with you from the first consultation through to launch. I also handle hosting and updates afterwards, so you can focus on your business.",
+  about:
+    "I'm a final-year software engineering undergraduate from Sri Lanka, drawn to work that holds up. I've built more than 40 projects, from personal scripts to hosted multi-user platforms. I'm most interested in software engineering, back-end development and API integration, though I'm open to non-technical roles too. Away from the keyboard, I'm a cinephile, a melophile and an aesthete.",
   email: "dinan.mirror@gmail.com",
   github: "https://github.com/iamdinan",
   linkedin: "https://www.linkedin.com/in/dinan-dilmith",
@@ -30,12 +37,6 @@ export const profile = {
 
 // Formspree emails contact form messages to Dinan. The ID is public.
 export const contactFormUrl = "https://formspree.io/f/xlgqearo";
-
-export const stats = [
-  { value: "40+", label: "Projects" },
-  { value: "10+", label: "Certificates" },
-  { value: "1+", label: "Years of experience" },
-];
 
 type Service = { title: string; description: string; icon: LucideIcon };
 
@@ -118,15 +119,26 @@ export const experience = [
   },
 ];
 
-type Tool = { name: string; use: string; icon: SimpleIcon };
-
-export const stack: Tool[] = [
-  { name: "Next.js", use: "React framework", icon: siNextdotjs },
-  { name: "Tailwind CSS", use: "Styling", icon: siTailwindcss },
-  { name: "Node.js", use: "Server runtime", icon: siNodedotjs },
-  { name: "Express", use: "Node.js APIs", icon: siExpress },
-  { name: "Python", use: "Scripting and automation", icon: siPython },
-  { name: "Neon", use: "Serverless Postgres", icon: siNeon },
-  { name: "Git", use: "Version control", icon: siGit },
-  { name: "Hostinger", use: "Hosting", icon: siHostinger },
+/** Scrolls along the bottom of the home section. */
+export const mainStack: SimpleIcon[] = [
+  // Front end
+  siReact,
+  siNextdotjs,
+  siTailwindcss,
+  // Back end
+  siNodedotjs,
+  siExpress,
+  siPython,
+  // Data
+  siPostgresql,
+  siNeon,
+  siMongodb,
+  siFirebase,
+  // Tooling and hosting
+  siGit,
+  siDocker,
+  siCloudflare,
+  siVercel,
+  // Testing
+  siVitest,
 ];
