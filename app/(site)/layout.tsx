@@ -1,7 +1,7 @@
 import { Preloader } from "@/components/layout/preloader";
-import { Seasonal } from "@/components/layout/seasonal/seasonal";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
+import { Stars } from "@/components/layout/stars";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
@@ -15,7 +15,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
       </div>
-      <Seasonal />
+      <Stars />
     </>
   );
 }

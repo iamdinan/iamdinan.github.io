@@ -1,0 +1,38 @@
+/* Behind the text, as a star could otherwise sit on a word for good. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  opacity: var(--opacity);
+  animation: twinkle var(--duration) ease-in-out var(--delay) infinite alternate;
+}
+
+/* Phones are a fraction of a laptop's width, so the full amount hides the text. */
+@media (width < 40rem) {
+  .star:not(:nth-child(3n)) {
+    display: none;
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: calc(var(--opacity) * 0.15);
+    translate: var(--drift) -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    animation: none;
+  }
+}
